@@ -241,6 +241,9 @@ nuisances['pdf_WW']  = {
     },
 }
 
+# ST_t-channel_top has just 101 weights : nominal(1) + PDF (100).... alpha_s (2) not present?
+pdf_variations = ["LHEPdfWeight[%d]" %i for i in range(1,101)]
+
 nuisances['pdf_top']  = {
     'name'  : 'CMS_pdf_top',
     'skipCMS' : 1,
@@ -248,12 +251,12 @@ nuisances['pdf_top']  = {
     'type'  : 'shape',
     'AsLnN': '0',
     'samples'  : {
-        'Top'   : pdf_variations,
+        'top'   : pdf_variations,
     },
 }
 
 valuesggh = HiggsXS.GetHiggsProdXSNP('ggH','125.38','pdf','sm')
-valuesggzh = HiggsXS.GetHiggsProdXSNP('ggH','125.38','pdf','sm') #DM ggZH not present?  
+valuesggzh = HiggsXS.GetHiggsProdXSNP('ggZH','125.38','pdf','sm')
 
 nuisances['pdf_Higgs_ggH']  = {
     'name'  : 'CMS_pdf_Higgs_gg',
@@ -405,7 +408,7 @@ nuisances['QCDscale_VH'] = {
     'type': 'lnN',
 }
 
-values = HiggsXS.GetHiggsProdXSNP('ggH','125.38','scale','sm') #DM ggZH does not contain this?   
+values = HiggsXS.GetHiggsProdXSNP('ggZH','125.38','scale','sm') 
 
 nuisances['QCDscale_ggZH'] = {
     'name': 'QCDscale_ggZH', 

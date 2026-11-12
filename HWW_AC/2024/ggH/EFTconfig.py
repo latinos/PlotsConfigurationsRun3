@@ -2,7 +2,7 @@
 ana    = "anaGGF"
 Build  = 1
 MakeDC = 1
-Check  = 0
+Check  = 1
 
 ####### Categories and Variables  ##############
 

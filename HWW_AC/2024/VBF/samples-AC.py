@@ -97,7 +97,7 @@ from HiggsXSection import HiggsXSection
 HiggsXS = HiggsXSection()
 os.chdir(cwd)
 
-print("XS ",HiggsXS.GetHiggsProdXS('ggH','125.38'),HiggsXS.GetHiggsProdXS('vbfH','125.38'),HiggsXS.GetHiggsProdXS('WH','125.38'),HiggsXS.GetHiggsProdXS('HWplus','125.38'),HiggsXS.GetHiggsProdXS('HWminus','125.38'),HiggsXS.GetHiggsProdXS('ggZH','125.38'),HiggsXS.GetHiggsProdXS('qqZH','125.38'),HiggsXS.GetHiggsProdXS('ttH','125.38'))
+print("XS ",HiggsXS.GetHiggsProdXS('ggH','125.38'),HiggsXS.GetHiggsProdXS('vbfH','125.38'),HiggsXS.GetHiggsProdXS('WH','125.38'),HiggsXS.GetHiggsProdXS('HWplus','125.38'),HiggsXS.GetHiggsProdXS('HWminus','125.38'),HiggsXS.GetHiggsProdXS('ggZH','125.38'),HiggsXS.GetHiggsProdXS('ZH','125.38'),HiggsXS.GetHiggsProdXS('ttH','125.38'))
 
 #########################################
 ############ MC COMMON ##################

@@ -23,7 +23,11 @@ aliases = OrderedDict()
 mc     = [skey for skey in samples if skey not in ('Fake','DATA')]
 mc_emb = [skey for skey in samples if skey not in ('Fake','DATA')]
 
-with open('THU/NormTHU.json', 'r') as f:
+#### THU - Signal xs ####
+
+configurations = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(configurations)))))
+
+with open(''+configurations+'/PlotsConfigurationsRun3/HWW_AC/2024/THU/NormTHU.json', 'r') as f:
     NormTHU = json.load(f)
 
 for sample in NormTHU.keys():
@@ -74,7 +78,8 @@ for sample in NormTHU.keys():
                     'expr': str(val_up),
                     'samples': sample
                 }
-
+                
+                
 # LepSF2l__ele_cutBased_MediumID_tthMVA_Run3__mu_cut_TightID_pfIsoTight_HWW_tthmva_67
 eleWP = 'cutBased_MediumID_tthMVA_Run3'
 muWP  = 'cut_TightID_pfIsoTight_HWW_tthmva_67'
@@ -298,8 +303,6 @@ aliases['ggF_H0Mf05_N']  = { 'expr': ' 2.004 '}
 aliases['ggF_H0L1f05_N'] = { 'expr': ' 0.017 '} 
 
 ## gen ME weight for each signal reweighting
-
-configurations = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(configurations))))) 
 
 aliases['MELALib'] = { 
   'linesToAdd':[f'#include "'+configurations+'/mkShapesRDF/JHUGenMELA/MELA/interface/Mela.h"'],

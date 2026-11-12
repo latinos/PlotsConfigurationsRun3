@@ -51,8 +51,10 @@ nuisances['PS_ISR_higgs']  = {
     'kind'    : 'weight',
     'type'    : 'shape',
     'samples' : {
-        'ggH_hww' : ['PSWeight[2]*NormTHU_ggH_hww_ps_isr_Up', 'PSWeight[0]*NormTHU_ggH_hww_ps_isr_Down'],
-        'qqH_hww' : ['PSWeight[2]*NormTHU_qqH_hww_ps_isr_Up', 'PSWeight[0]*NormTHU_qqH_hww_ps_isr_Down'],
+        'ggH_hww' : ['PSWeight[2]', 'PSWeight[0]'],
+        'qqH_hww' : ['PSWeight[2]', 'PSWeight[0]'],
+        'WH_hww'  : ['PSWeight[2]', 'PSWeight[0]'],
+        'ZH_hww'  : ['PSWeight[2]', 'PSWeight[0]'],
         },
     'AsLnN'   : '0',
 }
@@ -62,20 +64,22 @@ nuisances['PS_FSR_higgs']  = {
     'kind'    : 'weight',
     'type'    : 'shape',
     'samples' : {
-        'ggH_hww' : ['PSWeight[3]*NormTHU_ggH_hww_ps_fsr_Up', 'PSWeight[1]*NormTHU_ggH_hww_ps_fsr_Down'],
-        'qqH_hww' : ['PSWeight[3]*NormTHU_qqH_hww_ps_fsr_Up', 'PSWeight[1]*NormTHU_qqH_hww_ps_fsr_Down'],
+        'ggH_hww' : ['PSWeight[3]', 'PSWeight[1]'],
+        'qqH_hww' : ['PSWeight[3]', 'PSWeight[1]'],
+        'WH_hww'  : ['PSWeight[3]', 'PSWeight[1]'],
+        'ZH_hww'  : ['PSWeight[3]', 'PSWeight[1]'],
         },
     'AsLnN'   : '0',
 }
 
 
 ## This should work for samples with either 8 or 9 LHE scale weights (Length$(LHEScaleWeight) == 8 or 9)
-variations_ggH = ['Alt(LHEScaleWeight,0,1)*NormTHU_ggH_hww_QCDscale_ggH_SPECIAL_NUIS_envelope0',
-              'Alt(LHEScaleWeight,1,1)*NormTHU_ggH_hww_QCDscale_ggH_SPECIAL_NUIS_envelope1',
-              'Alt(LHEScaleWeight,3,1)*NormTHU_ggH_hww_QCDscale_ggH_SPECIAL_NUIS_envelope2',
-              'Alt(LHEScaleWeight,nLHEScaleWeight-4,1)*NormTHU_ggH_hww_QCDscale_ggH_SPECIAL_NUIS_envelope3',
-              'Alt(LHEScaleWeight,nLHEScaleWeight-2,1)*NormTHU_ggH_hww_QCDscale_ggH_SPECIAL_NUIS_envelope4',
-              'Alt(LHEScaleWeight,nLHEScaleWeight-1,1)*NormTHU_ggH_hww_QCDscale_ggH_SPECIAL_NUIS_envelope5']
+variations_ggH = ['Alt(LHEScaleWeight,0,1)',
+              'Alt(LHEScaleWeight,1,1)',
+              'Alt(LHEScaleWeight,3,1)',
+              'Alt(LHEScaleWeight,nLHEScaleWeight-4,1)',
+              'Alt(LHEScaleWeight,nLHEScaleWeight-2,1)',
+              'Alt(LHEScaleWeight,nLHEScaleWeight-1,1)']
 
 nuisances['QCDscale_ggH'] = {
     'name' : 'QCDscale_ggH',
@@ -84,17 +88,25 @@ nuisances['QCDscale_ggH'] = {
     'samples' : {'ggH_hww'  : variations_ggH}
 }
 
-variations_qqH = ['Alt(LHEScaleWeight,0,1)*NormTHU_qqH_hww_QCDscale_qqH_SPECIAL_NUIS_envelope0',
-              'Alt(LHEScaleWeight,1,1)*NormTHU_qqH_hww_QCDscale_qqH_SPECIAL_NUIS_envelope1',
-              'Alt(LHEScaleWeight,3,1)*NormTHU_qqH_hww_QCDscale_qqH_SPECIAL_NUIS_envelope2',
-              'Alt(LHEScaleWeight,nLHEScaleWeight-4,1)*NormTHU_qqH_hww_QCDscale_qqH_SPECIAL_NUIS_envelope3',
-              'Alt(LHEScaleWeight,nLHEScaleWeight-2,1)*NormTHU_qqH_hww_QCDscale_qqH_SPECIAL_NUIS_envelope4',
-              'Alt(LHEScaleWeight,nLHEScaleWeight-1,1)*NormTHU_qqH_hww_QCDscale_qqH_SPECIAL_NUIS_envelope5']
+variations_qqH = ['Alt(LHEScaleWeight,0,1)',
+              'Alt(LHEScaleWeight,1,1)',
+              'Alt(LHEScaleWeight,3,1)',
+              'Alt(LHEScaleWeight,nLHEScaleWeight-4,1)',
+              'Alt(LHEScaleWeight,nLHEScaleWeight-2,1)',
+              'Alt(LHEScaleWeight,nLHEScaleWeight-1,1)']
 
 nuisances['QCDscale_qqH'] = {
     'name' : 'QCDscale_qqH',
     'kind' : 'weight_envelope',
     'type' : 'shape',
     'samples' : {'qqH_hww'  : variations_qqH}
+}
+
+nuisances['QCDscale_VH'] = {
+    'name' : 'QCDscale_VH',
+    'kind' : 'weight_envelope',
+    'type' : 'shape',
+    'samples' : {'WH_hww' : variations_qqH,
+                 'ZH_hww' : variations_qqH }
 }
 

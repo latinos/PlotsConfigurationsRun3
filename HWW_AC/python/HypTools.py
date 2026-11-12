@@ -1158,6 +1158,12 @@ def AddOtherTemplates(src, dst, cat , var, othertemp):
   HistList.Write()
   fout.Close()
 
+def ChangeLine(ana, pf, il, cl):
+
+ with open(""+ana+"/"+pf+"", "r") as f: content = f.read()
+ content = content.replace(il,cl)
+ with open(""+ana+"/"+pf+"", "w") as f: f.write(content)
+  
 def FilesForDCMaker(dst, ana, cat, var, oth, prod, sys_type, msig):
  
  print("\nMake datacard for "+cat+"/"+var+" \n") 

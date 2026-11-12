@@ -4,7 +4,7 @@ import os
 import shutil
 import importlib.util
 
-from HypTools import CheckRewHyps, CompareRewSMToPwg, ShapeJHUToPWG, CreateRewHyps, SysToHyps, AddOtherTemplates, FilesForDCMaker, NShape, NShape2D, CheckSys, GetCVRW
+from HypTools import CheckRewHyps, CompareRewSMToPwg, ShapeJHUToPWG, CreateRewHyps, SysToHyps, AddOtherTemplates, ChangeLine, FilesForDCMaker, NShape, NShape2D, CheckSys, GetCVRW
 
 ######### input config ############
 
@@ -61,7 +61,7 @@ if cf.Check > 0 :
     #if not os.path.isdir(""+cf.ana+""): sys.exit(""+cf.ana+" does not exist!")
     #for cp in cf.pairs[ip] : NShape2D(dst, c, v, p, model[ip], coup_t[ip], cp[0],cp[1], "ci") # ci, fai, ai 
     NShape(dst, c, v, p, model[ip], coup_t[ip], "ci", cf.minS, cf.maxS, cf.maxN)
-    for s in cf.sys_eft[ip] : CheckSys(dst, c, v, p, hyps_reweight[ip], hypz[ip], s)
+    #for s in cf.sys_eft[ip] : CheckSys(dst, c, v, p, hyps_reweight[ip], hypz[ip], s)
     
     ### Not build dependant
 
@@ -74,17 +74,18 @@ if cf.MakeDC == 1 :
 
  if not os.path.isdir(""+cf.ana+""): sys.exit(""+cf.ana+" does not exist!")
 
- for f in ["configuration.py","aliases.py","nuisances.py","plot.py","THU"] : os.system("cp -r "+f+" "+cf.ana+"/")
+ for f in ["configuration.py","aliases.py","nuisances.py","plot.py"] : os.system("cp "+f+" "+cf.ana+"/")
 
- with open(""+cf.ana+"/nuisances.py", "r") as f: content = f.read()
- content = content.replace("hxs_path = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(configurations)))) + '/utils/data/lhc-hxswg-YR5/'",
-                           "hxs_path = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(configurations))))) + '/utils/data/lhc-hxswg-YR5/'")
- with open(""+cf.ana+"/nuisances.py", "w") as f: f.write(content)
+ ChangeLine(cf.ana, "nuisances.py", "hxs_path = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(configurations)))) + '/utils/data/lhc-hxswg-YR5/'",
+                   "hxs_path = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(configurations))))) + '/utils/data/lhc-hxswg-YR5/'")
+ 
+ ChangeLine(cf.ana, "aliases.py", "configurations = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(configurations)))))",
+                  "configurations = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(configurations))))))")
  
  for ic, c in enumerate(cat) :
   for v in var[ic] :
    
-   FilesForDCMaker(dst, cf.ana, c, v, cf.other, cf.prod, cf.sys_type, cf.minorsig) 
+   FilesForDCMaker(dst, cf.ana, c, v, cf.other, cf.prod, cf.sys_type, cf.minorsig) # samples, variables, cuts, structure
    os.chdir(""+cf.ana+"/")
    os.system("mkShapesRDF -c 1 && mkDatacards")
    os.chdir("../")

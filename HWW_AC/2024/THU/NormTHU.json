@@ -1,0 +1,82 @@
+{
+    "ggH_hww": {
+        "QCDscale_ggH_SPECIAL_NUIS_envelope0": 0.8510241877257353,
+        "QCDscale_ggH_SPECIAL_NUIS_envelope1": 0.8298266203750778,
+        "QCDscale_ggH_SPECIAL_NUIS_envelope2": 1.03020751558715,
+        "QCDscale_ggH_SPECIAL_NUIS_envelope3": 0.9775788550347289,
+        "QCDscale_ggH_SPECIAL_NUIS_envelope4": 1.18523164275051,
+        "QCDscale_ggH_SPECIAL_NUIS_envelope5": 1.1561036132695355,
+        "ps_fsr": [
+            1.0014218436269877,
+            0.9991883724630996
+        ],
+        "ps_isr": [
+            1.0002813844963594,
+            0.9997996864288604
+        ],
+        "QCDscale_ggH": [
+            0.8298266203750778,
+            1.18523164275051
+        ]
+    },
+    "qqH_hww": {
+        "QCDscale_qqH_SPECIAL_NUIS_envelope0": 1.0070402757120545,
+        "QCDscale_qqH_SPECIAL_NUIS_envelope1": 1.0050349732859272,
+        "QCDscale_qqH_SPECIAL_NUIS_envelope2": 1.0001246436588722,
+        "QCDscale_qqH_SPECIAL_NUIS_envelope3": 0.9946787246807471,
+        "QCDscale_qqH_SPECIAL_NUIS_envelope4": 0.9959862696556684,
+        "QCDscale_qqH_SPECIAL_NUIS_envelope5": 0.9929431592408258,
+        "ps_fsr": [
+            1.0012927951431398,
+            0.9993386242889984
+        ],
+        "ps_isr": [
+            1.0002318988806043,
+            0.9998645402470933
+        ],
+        "QCDscale_qqH": [
+            0.9929431592408258,
+            1.0070402757120545
+        ]
+    },
+    "WH_hww": {
+        "QCDscale_VH_SPECIAL_NUIS_envelope0": 0.9684650699268252,
+        "QCDscale_VH_SPECIAL_NUIS_envelope1": 0.9775149650068606,
+        "QCDscale_VH_SPECIAL_NUIS_envelope2": 1.033338393332688,
+        "QCDscale_VH_SPECIAL_NUIS_envelope3": 0.9771028713177587,
+        "QCDscale_VH_SPECIAL_NUIS_envelope4": 1.0338710214797762,
+        "QCDscale_VH_SPECIAL_NUIS_envelope5": 0.9983798956464274,
+        "ps_fsr": [
+            1.0023795705271734,
+            0.9986248738239983
+        ],
+        "ps_isr": [
+            1.0003363295818517,
+            0.9997510695183286
+        ],
+        "QCDscale_VH": [
+            0.9684650699268252,
+            1.0338710214797762
+        ]
+    },
+    "ZH_hww": {
+        "QCDscale_VH_SPECIAL_NUIS_envelope0": 0.9718723955267469,
+        "QCDscale_VH_SPECIAL_NUIS_envelope1": 0.9809878217052447,
+        "QCDscale_VH_SPECIAL_NUIS_envelope2": 1.0312573427835612,
+        "QCDscale_VH_SPECIAL_NUIS_envelope3": 0.9781081462474057,
+        "QCDscale_VH_SPECIAL_NUIS_envelope4": 1.0324559021694206,
+        "QCDscale_VH_SPECIAL_NUIS_envelope5": 0.9986206313541927,
+        "ps_fsr": [
+            1.0035323683422952,
+            0.9979081713381821
+        ],
+        "ps_isr": [
+            1.0004376221463986,
+            0.9996746055335742
+        ],
+        "QCDscale_VH": [
+            0.9718723955267469,
+            1.0324559021694206
+        ]
+    }
+}

@@ -198,8 +198,8 @@ nuisances['PS_FSR']  = {
 
 HISR =     {'ggH_hww' : ['PSWeight[2]*NormTHU_ggH_hww_ps_isr_Up', 'PSWeight[0]*NormTHU_ggH_hww_ps_isr_Down'],
             'qqH_hww' : ['PSWeight[2]*NormTHU_qqH_hww_ps_isr_Up', 'PSWeight[0]*NormTHU_qqH_hww_ps_isr_Down'],
-            'WH_hww'  : ['PSWeight[2]', 'PSWeight[0]'],
-            'ZH_hww'  : ['PSWeight[2]', 'PSWeight[0]']}
+            'WH_hww'  : ['PSWeight[2]*NormTHU_WH_hww_ps_isr_Up',  'PSWeight[0]*NormTHU_WH_hww_ps_isr_Down'],
+            'ZH_hww'  : ['PSWeight[2]*NormTHU_ZH_hww_ps_isr_Up',  'PSWeight[0]*NormTHU_ZH_hww_ps_isr_Down']}
 HISR.update(dict((skey, ['1', '1']) for skey in eft_ewksys))
 
 nuisances['PS_ISR_higgs']  = {
@@ -212,8 +212,8 @@ nuisances['PS_ISR_higgs']  = {
 
 HFSR =     {'ggH_hww' : ['PSWeight[3]*NormTHU_ggH_hww_ps_fsr_Up', 'PSWeight[1]*NormTHU_ggH_hww_ps_fsr_Down'],
             'qqH_hww' : ['PSWeight[3]*NormTHU_qqH_hww_ps_fsr_Up', 'PSWeight[1]*NormTHU_qqH_hww_ps_fsr_Down'],
-            'WH_hww'  : ['PSWeight[3]', 'PSWeight[1]'],
-            'ZH_hww'  : ['PSWeight[3]', 'PSWeight[1]']}
+            'WH_hww'  : ['PSWeight[3]*NormTHU_WH_hww_ps_fsr_Up',  'PSWeight[1]*NormTHU_WH_hww_ps_fsr_Down'],
+            'ZH_hww'  : ['PSWeight[3]*NormTHU_ZH_hww_ps_fsr_Up',  'PSWeight[1]*NormTHU_ZH_hww_ps_fsr_Down']}
 HFSR.update(dict((skey, ['1', '1']) for skey in eft_ewksys))
 
 nuisances['PS_FSR_higgs']  = {
@@ -244,6 +244,9 @@ nuisances['pdf_WW']  = {
     },
 }
 
+# ST_t-channel_top has just 101 weights : nominal(1) + PDF (100).... alpha_s (2) not present?
+pdf_variations = ["LHEPdfWeight[%d]" %i for i in range(1,101)]
+
 nuisances['pdf_top']  = {
     'name'  : 'CMS_pdf_top',
     'skipCMS' : 1,
@@ -251,12 +254,12 @@ nuisances['pdf_top']  = {
     'type'  : 'shape',
     'AsLnN': '0',
     'samples'  : {
-        'Top'   : pdf_variations,
+        'top'   : pdf_variations,
     },
 }
 
 valuesggh = HiggsXS.GetHiggsProdXSNP('ggH','125.38','pdf','sm')
-valuesggzh = HiggsXS.GetHiggsProdXSNP('ggH','125.38','pdf','sm') #DM ggZH not present?  
+valuesggzh = HiggsXS.GetHiggsProdXSNP('ggZH','125.38','pdf','sm') 
 
 nuisances['pdf_Higgs_ggH']  = {
     'name'  : 'CMS_pdf_Higgs_gg',
@@ -390,15 +393,22 @@ nuisances['QCDscale_qqH_norm'] = {
     'type': 'lnN'
 }
 
-variations_VH = ['Alt(LHEScaleWeight,0,1)',
-              'Alt(LHEScaleWeight,1,1)',
-              'Alt(LHEScaleWeight,3,1)',
-              'Alt(LHEScaleWeight,nLHEScaleWeight-4,1)',
-              'Alt(LHEScaleWeight,nLHEScaleWeight-2,1)',
-              'Alt(LHEScaleWeight,nLHEScaleWeight-1,1)']
+variations_WH =  ['Alt(LHEScaleWeight,0,1)*NormTHU_WH_hww_QCDscale_VH_SPECIAL_NUIS_envelope0',
+              'Alt(LHEScaleWeight,1,1)*NormTHU_WH_hww_QCDscale_VH_SPECIAL_NUIS_envelope1',
+              'Alt(LHEScaleWeight,3,1)*NormTHU_WH_hww_QCDscale_VH_SPECIAL_NUIS_envelope2',
+              'Alt(LHEScaleWeight,nLHEScaleWeight-4,1)*NormTHU_WH_hww_QCDscale_VH_SPECIAL_NUIS_envelope3',
+              'Alt(LHEScaleWeight,nLHEScaleWeight-2,1)*NormTHU_WH_hww_QCDscale_VH_SPECIAL_NUIS_envelope4',
+              'Alt(LHEScaleWeight,nLHEScaleWeight-1,1)*NormTHU_WH_hww_QCDscale_VH_SPECIAL_NUIS_envelope5']
 
-vhQCD = {'WH_hww' : variations_VH,
-         'ZH_hww' : variations_VH }
+variations_ZH =  ['Alt(LHEScaleWeight,0,1)*NormTHU_ZH_hww_QCDscale_VH_SPECIAL_NUIS_envelope0',
+              'Alt(LHEScaleWeight,1,1)*NormTHU_ZH_hww_QCDscale_VH_SPECIAL_NUIS_envelope1',
+              'Alt(LHEScaleWeight,3,1)*NormTHU_ZH_hww_QCDscale_VH_SPECIAL_NUIS_envelope2',
+              'Alt(LHEScaleWeight,nLHEScaleWeight-4,1)*NormTHU_ZH_hww_QCDscale_VH_SPECIAL_NUIS_envelope3',
+              'Alt(LHEScaleWeight,nLHEScaleWeight-2,1)*NormTHU_ZH_hww_QCDscale_VH_SPECIAL_NUIS_envelope4',
+              'Alt(LHEScaleWeight,nLHEScaleWeight-1,1)*NormTHU_ZH_hww_QCDscale_VH_SPECIAL_NUIS_envelope5']
+
+vhQCD = {'WH_hww' : variations_WH,
+         'ZH_hww' : variations_ZH }
 vhQCD.update(dict((skey, ['1','1','1','1','1','1']) for skey in eft_ewksys))
 
 nuisances['QCDscale_VH_shape'] = {
@@ -421,7 +431,7 @@ nuisances['QCDscale_VH'] = {
     'type': 'lnN',
 }
 
-values = HiggsXS.GetHiggsProdXSNP('ggH','125.38','scale','sm') #DM ggZH does not contain this?   
+values = HiggsXS.GetHiggsProdXSNP('ggZH','125.38','scale','sm') 
 
 nuisances['QCDscale_ggZH'] = {
     'name': 'QCDscale_ggZH', 

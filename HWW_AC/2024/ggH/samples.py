@@ -1,3 +1,4 @@
+
 from mkShapesRDF.lib.search_files import SearchFiles
 import os
 import inspect
@@ -96,7 +97,7 @@ from HiggsXSection import HiggsXSection
 HiggsXS = HiggsXSection()
 os.chdir(cwd)
 
-print("XS ",HiggsXS.GetHiggsProdXS('ggH','125.38'),HiggsXS.GetHiggsProdXS('vbfH','125.38'),HiggsXS.GetHiggsProdXS('WH','125.38'),HiggsXS.GetHiggsProdXS('HWplus','125.38'),HiggsXS.GetHiggsProdXS('HWminus','125.38'),HiggsXS.GetHiggsProdXS('ggZH','125.38'),HiggsXS.GetHiggsProdXS('qqZH','125.38'),HiggsXS.GetHiggsProdXS('ttH','125.38'))
+print("XS ",HiggsXS.GetHiggsProdXS('ggH','125.38'),HiggsXS.GetHiggsProdXS('vbfH','125.38'),HiggsXS.GetHiggsProdXS('WH','125.38'),HiggsXS.GetHiggsProdXS('HWplus','125.38'),HiggsXS.GetHiggsProdXS('HWminus','125.38'),HiggsXS.GetHiggsProdXS('ggZH','125.38'),HiggsXS.GetHiggsProdXS('ZH','125.38'),HiggsXS.GetHiggsProdXS('ttH','125.38'))
 
 ################################################
 ############ DATA DECLARATION ##################
@@ -270,7 +271,7 @@ files = nanoGetSampleFiles(mcDirectory, 'ZH_Zto2L_Hto2Wto2L2Nu_M125') + \
 
 samples['ZH_hww'] = {
     'name':   files,
-    'weight': f"{mcCommonWeight} * {HiggsXS.GetHiggsProdXS('qqZH', '125.38')} / 0.8014",
+    'weight': f"{mcCommonWeight} * {HiggsXS.GetHiggsProdXS('ZH', '125.38')} / 0.8014",
     'FilesPerJob': 20,
 }
 
@@ -358,14 +359,14 @@ for _, sd in DataRun:
 ################## FAKE ###################
 ###########################################
 
-samples['Fake'] =    #DM Split by e/mu? Looks like shape uncertainties not included in this treatment
+samples['Fake'] = { #DM Split by e/mu? Looks like shape uncertainties not included in this treatment
     'name': [],
     'weight': 'METFilter_DATA*fakeW',
     'weights': [],
     'isData': ['all'],
     'FilesPerJob': 100
 }
-
+    
 for _, sd in DataRun:
   for pd in DataSets:
     datatag = pd + '_' + sd
@@ -408,7 +409,7 @@ for hmc in hyps_mc :
  samples['ggF_'+hmc+''] = {
    'name':   nanoGetSampleFiles(mcDirectory, ''+hmc+'_ToWWTo2L2Nu'),
    'weight': mcCommonWeight+ '*ggF_'+hmc+'_N',
-   'FilesPerJob': 200, 
+   'FilesPerJob': 400, 
  }
  
  for hrw in hyps_reweight :
@@ -416,7 +417,7 @@ for hmc in hyps_mc :
   samples['ggF_'+hmc+'to'+hrw+''] = {
     'name':   nanoGetSampleFiles(mcDirectory, ''+hmc+'_ToWWTo2L2Nu'),
     'weight': mcCommonWeight+ '*ggF_'+hmc+'_N*'+ hmc+'to'+hrw+'_W',
-    'FilesPerJob': 200,
+    'FilesPerJob': 400,
   }
   reweight_ggF.append('ggF_'+hmc+'to'+hrw+'')
 

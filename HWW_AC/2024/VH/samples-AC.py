@@ -97,7 +97,7 @@ from HiggsXSection import HiggsXSection
 HiggsXS = HiggsXSection()
 os.chdir(cwd)
 
-print("XS ",HiggsXS.GetHiggsProdXS('ggH','125.38'),HiggsXS.GetHiggsProdXS('vbfH','125.38'),HiggsXS.GetHiggsProdXS('WH','125.38'),HiggsXS.GetHiggsProdXS('HWplus','125.38'),HiggsXS.GetHiggsProdXS('HWminus','125.38'),HiggsXS.GetHiggsProdXS('ggZH','125.38'),HiggsXS.GetHiggsProdXS('qqZH','125.38'),HiggsXS.GetHiggsProdXS('ttH','125.38'))
+print("XS ",HiggsXS.GetHiggsProdXS('ggH','125.38'),HiggsXS.GetHiggsProdXS('vbfH','125.38'),HiggsXS.GetHiggsProdXS('WH','125.38'),HiggsXS.GetHiggsProdXS('HWplus','125.38'),HiggsXS.GetHiggsProdXS('HWminus','125.38'),HiggsXS.GetHiggsProdXS('ggZH','125.38'),HiggsXS.GetHiggsProdXS('ZH','125.38'),HiggsXS.GetHiggsProdXS('ttH','125.38'))
 
 #########################################
 ############ MC COMMON ##################
@@ -130,7 +130,7 @@ files = nanoGetSampleFiles(mcDirectory, 'ZH_Zto2L_Hto2Wto2L2Nu_M125') + \
 
 samples['ZH_hww'] = {
     'name':   files,
-    'weight': f"{mcCommonWeight} * {HiggsXS.GetHiggsProdXS('qqZH', '125.38')} / 0.8014",
+    'weight': f"{mcCommonWeight} * {HiggsXS.GetHiggsProdXS('ZH', '125.38')} / 0.8014",
     'FilesPerJob': 20,
 }
 
@@ -179,7 +179,7 @@ print(hyps_reweight)
 reweight_ZH = []
 
 for hmc in hyps_mc :
- nfiles = 400
+ nfiles = 1000
  #if "ZH_"+hmc+"" in eft_ewksys : nfiles = 100   
  samples['ZH_'+hmc+''] = {
    'name':   nanoGetSampleFiles(mcDirectory, 'ZH_'+hmc+'_ToWWTo2L2Nu'),
@@ -191,7 +191,7 @@ for hmc in hyps_mc :
   samples['ZH_'+hmc+'to'+hrw+''] = {
     'name':   nanoGetSampleFiles(mcDirectory, 'ZH_'+hmc+'_ToWWTo2L2Nu'),
     'weight': mcCommonWeight+ '*ZH_'+hmc+'_N*ZH_'+hmc+'to'+hrw+'_W',
-    'FilesPerJob': 400,
+    'FilesPerJob': 1000,
   }
   reweight_ZH.append('ZH_'+hmc+'to'+hrw+'')
 
@@ -208,7 +208,7 @@ print(hyps_reweight)
 reweight_WH = []
 
 for hmc in hyps_mc :
- nfiles = 400
+ nfiles = 1000
  #if "WH_"+hmc+"" in eft_ewksys : nfiles = 100   
  samples['WH_'+hmc+''] = {
    'name':   nanoGetSampleFiles(mcDirectory, 'WH_'+hmc+'_ToWWTo2L2Nu'),
@@ -220,7 +220,7 @@ for hmc in hyps_mc :
   samples['WH_'+hmc+'to'+hrw+''] = {
     'name':   nanoGetSampleFiles(mcDirectory, 'WH_'+hmc+'_ToWWTo2L2Nu'),
     'weight': mcCommonWeight+ '*WH_'+hmc+'_N*WH_'+hmc+'to'+hrw+'_W',
-    'FilesPerJob': 400,
+    'FilesPerJob': 1000,
   }
   reweight_WH.append('WH_'+hmc+'to'+hrw+'')
 

@@ -92,17 +92,18 @@ DeclareKD4D('vbf','D_{VBF}','kd_vbf',[0.0,0.75,1],'kd_mixhm',[-1,0,1],'kd_mixhp'
 
 #DeclareKD4D('vbf3','D_{VBF}','kd_vbf',[0.5,0.8,1],'kd_mixhm',[-1,0,1],'kd_mixhp',[-1,0.4,1],'kd_hp',[0,0.25,0.5,0.75,1],['hww_sr_2j']) 
 
-"""
+
 variables['kd2d_mix'] = {'name': 'kd_mixhm:kd_mixhp',
                          'range' : ([-1,0,1],[-1,0.4,1],),
                          'xaxis' : 'D_{0-:0+}',
                          'fold' : 0,
                         }
-"""
 
 variables['kd_vbf'] = { 'name'  : 'kd_vbf', 'range' : (10, 0., 1.), 'xaxis' : 'D_{VBF}', 'fold'  : 0}
 
 variables['kd_hp']   = { 'name'  : 'kd_hp',   'range' : (10, 0., 1.), 'xaxis' : 'D_{0^{+}}',    'fold'  : 0 }
+
+"""
 variables['kd_hm']   = { 'name'  : 'kd_hm',   'range' : (10, 0., 1.), 'xaxis' : 'D_{0^{-}}',    'fold'  : 0 }
 variables['kd_hl']   = { 'name'  : 'kd_hl',   'range' : (10, 0., 1.), 'xaxis' : 'D_{#Lambda}',   'fold'  : 0 }
 variables['kd_hpzg'] = { 'name'  : 'kd_hpzg', 'range' : (10, 0., 1.), 'xaxis' : 'D_{0_Zg^{+}}', 'fold'  : 0 }
@@ -117,5 +118,5 @@ variables['kd_mixhpzg'] = { 'name'  : 'kd_mixhpzg', 'range' : (10, -1., 1.), 'xa
 variables['kd_mixhmzg'] = { 'name'  : 'kd_mixhmzg', 'range' : (10, -1., 1.), 'xaxis' : 'D_{CP^{Zg}}',      'fold'  : 0 }
 variables['kd_mixhpgg'] = { 'name'  : 'kd_mixhpgg', 'range' : (10, -1., 1.), 'xaxis' : 'D_{Int^{gg}}',     'fold'  : 0 }
 variables['kd_mixhmgg'] = { 'name'  : 'kd_mixhmgg', 'range' : (10, -1., 1.), 'xaxis' : 'D_{CP^{gg}}',      'fold'  : 0 }
-
+"""
 

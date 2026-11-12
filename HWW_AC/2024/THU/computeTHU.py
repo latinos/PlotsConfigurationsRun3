@@ -13,7 +13,7 @@ ifile    = options.ifile
 category = options.category
 variable = options.variable
 
-samples = ['ggH_hww', 'qqH_hww']
+samples = ['ggH_hww', 'qqH_hww','WH_hww', 'ZH_hww']
 
 rfile   = ROOT.TFile.Open(ifile)
 rdir    = rfile.Get(f"{category}/{variable}")

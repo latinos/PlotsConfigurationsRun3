@@ -1,3 +1,4 @@
+
 from mkShapesRDF.lib.search_files import SearchFiles
 import os
 import inspect
@@ -138,3 +139,27 @@ samples['qqH_hww'] = {
     'weight': mcCommonWeight,
     'FilesPerJob': 10,
 }
+
+### ZH H->WW
+files = nanoGetSampleFiles(mcDirectory, 'ZH_Zto2L_Hto2Wto2L2Nu_M125') + \
+        nanoGetSampleFiles(mcDirectory, 'ZH_Zto2Q_Hto2Wto2L2Nu_M125')
+
+samples['ZH_hww'] = {
+    'name':   files,
+    'weight': mcCommonWeight,
+    'FilesPerJob': 20,
+}
+
+### WH H->WW
+files = nanoGetSampleFiles(mcDirectory, 'HWplusJ_HToWWTo2L2Nu_WToLNu_M125') + \
+        nanoGetSampleFiles(mcDirectory, 'HWplusJ_HToWWTo2L2Nu_WTo2Q_M125')  + \
+        nanoGetSampleFiles(mcDirectory, 'HWminusJ_HToWWTo2L2Nu_WToLNu_M125') + \
+        nanoGetSampleFiles(mcDirectory, 'HWminusJ_HToWWTo2L2Nu_WTo2Q_M125')
+
+samples['WH_hww'] = {
+    'name':   files,
+    'weight': mcCommonWeight,
+    'FilesPerJob': 20,
+}
+
+

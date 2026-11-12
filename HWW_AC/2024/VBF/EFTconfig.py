@@ -3,7 +3,7 @@
 ana    = "anaVBF"
 Build  = 1
 MakeDC = 1
-Check  = 0
+Check  = 1
 
 ####### Categories and Variables  ##############
 #["kd_vbf","kd_hp","kd_hm","kd_hl","kd_hpzg","kd_hmzg","kd_hpgg","kd_hmgg","kd_mixhp","kd_mixhm","kd_mixhl","kd_mixhpzg","kd_mixhmzg","kd_mixhpgg","kd_mixhmgg"]]

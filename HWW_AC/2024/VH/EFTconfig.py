@@ -19,7 +19,7 @@ hyps_mc = [["H0PM", "H0PH", "H0M", "H0L1", "H0PHf05", "H0Mf05", "H0L1f05", "H0LZ
            ["H0PM", "H0PH", "H0M", "H0L1", "H0PHf05", "H0Mf05", "H0L1f05"]]
 rwgt    = ["8C2V", "4C2V"]
 
-SF      = [1.3, 1.09] # nomralistion SF
+SF      = [1.12, 1.09] # nomralistion SF
 scorr   = [1, 1]      # SM JHU->PWG shape correction
 BL      = [[], []]    # Black list for reweighting (hopefully never needed)
 

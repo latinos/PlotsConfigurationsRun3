@@ -1,27 +1,11 @@
 
-- HypTools.py : Tools to combine/create reweighted signal hypotheses, perform signal model checks and build EFT analysis
+  - ACCheck.py : Full check of AC signal MC + reweighting 
+  - EFTAna.py : Go from mkshapes output to EFT analysis datacards + signal model checks
+  - ConvertToComb.py : convert model to combine format
 
-- ACCheck.py : Full check of AC signal MC + reweighting - Requires ACconfig as input (and mkshapes output of course)
-
-  python ../../python/ACCheck.py ACconfig.py
-
-- EFTAna.py : Go from mkshapes output to EFT analysis datacards - Requires EFTconfig as input (and mkshapes output of course)
-
-  python ../../PrepEFTAna.py EFTconfig.py 
-
-- ConvertToComb.py : convert model to combine format
-
-  python ConvertToComb.py Fai  > HWWSMEFTFai.py
-  python ConvertToComb.py ciHB > HWWSMEFTciHB.py
-  python ConvertToComb.py ciWB > HWWSMEFTciWB.py
-
-################# JHUGen needed for analysis (in mkshapesRDF directory) ####
-
-  git clone https://github.com/JHUGen/JHUGenMela.git JHUGenMELA
-  cd JHUGenMELA; git checkout -b from-v242 v2.4.2 ;
-  - MELA/setup.sh : add el9_amd64_gcc12 for gcc13
-  - MELA/src/ : cp files from ~dmoran/public/MELA-gcc13/src/
-  source setup.sh -j 12 ;
+      python ConvertToComb.py Fai  > HWWSMEFTFai.py
+      python ConvertToComb.py ciHB > HWWSMEFTciHB.py
+      python ConvertToComb.py ciWB > HWWSMEFTciWB.py
 
 ################ Htt (tautau) treatment #################
 
@@ -43,14 +27,13 @@
 
   - Fair to assume Higgs is at least SM-like (Looking for small deviations from SM expectation)
   -> Calculating systematics for SM Higgs and applying to all EFT templates is well motivated
+  -> Just SM Templates or all? Check results if we calculate systematics using SM, BSM or mix signals?
 
 ################ Development ideas #################
    
   - KD construction optimisation : combine pure KDs for VV/Zg/gg might help? kd_hp vs kd_hm with rebinning (Run 2 approach)? simply choose one? or combine? More bins in kd_mix?
     
   - When final KD is decided -> Simplify macros to calculate necessary ME/KDs only (improve speed?)
-  
-  - Systematic treatement : Just SM Templates or all? Check results if we calculate systematics using SM, BSM or mix signals?
   
   - Additional channels : VH leptonic (ZH4l) + 1 jet (boosted VH) category? (Seem not to add much but with 12C?)
 
@@ -68,8 +51,10 @@
 
   - Check & Clean/Filter small processes with badly defined shape sys e.g Fake shape sys ok? Signal uncertanies in CR?
 
-  - VH THU XS effects (PS, QCD, PDF)
-
   - Check uncertainties correctly propagated to MEs (Issue reported by Sebastiano)
 
-  - Add Carlos tools : KD plotting, impacts, GOF, coupling summary scripts 
+  - Add Carlos tools : MultiDimensional KD plotting (FitDiagnostic with PreFit sys + bin boundaries) in SR
+                       Indivisual KDs in the CR with Data,
+		       coupling summary scripts,
+		       3D vs 4D study?
+		       impacts
