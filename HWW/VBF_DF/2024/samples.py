@@ -11,7 +11,7 @@ redirector = ""
 useXROOTD = False
 
 mcProduction   = 'Summer24_150x_nAODv15_Full2024v15'
-mcSteps        = 'MCl2loose2024v15__MCCorr2024v15__JERFrom23BPix__l2tight'
+mcSteps        = 'MCl2loose2024v15__MCCorr2024v15JetScaling__l2tight'
 dataRecoMuon   = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_Muon'
 dataRecoEGamma = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_EGamma'
 dataRecoMuonEG = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_MuonEG'
@@ -186,6 +186,7 @@ samples['ggWW'] = {
     'FilesPerJob': 50,
 }
 
+"""
 # VZ
 files = nanoGetSampleFiles(mcDirectory, 'WZTo3LNu') + \
         nanoGetSampleFiles(mcDirectory, 'ZZ')
@@ -230,6 +231,33 @@ addSampleWeight(samples, 'VgS', "DYGto2LG-1Jets_Bin-MLL-50", "(Gen_ZGstar_mass >
 addSampleWeight(samples, 'VgS', "WGtoLNuG-1J", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
 addSampleWeight(samples, 'VgS', "WZTo3LNu", "(Gen_ZGstar_mass >= 4 && Gen_ZGstar_mass < 50)")
 
+"""
+
+
+# Others (VZ, Vg, VgS)
+
+othersBaseWeight = 'XSWeight*METFilter_Common*SFweight'
+
+files = nanoGetSampleFiles(mcDirectory, 'WZTo3LNu') + \
+        nanoGetSampleFiles(mcDirectory, 'ZZ') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-4to50') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-50') + \
+        nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J') 
+
+samples['Others'] = {
+    'name': files,
+    'weight': othersBaseWeight,
+    'FilesPerJob': 50,
+}
+
+addSampleWeight(samples, 'Others', "WZTo3LNu", "PromptGenLepMatch2l * (Gen_ZGstar_mass >= 4)")
+addSampleWeight(samples, 'Others', "ZZ", "PromptGenLepMatch2l")
+
+vg_vgs_weight = "(Gen_ZGstar_mass <= 0) * PromptGenLepMatch1l + (Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4) * PromptGenLepMatch2l"
+
+addSampleWeight(samples, 'Others', "DYGto2LG-1Jets_Bin-MLL-4to50", vg_vgs_weight)
+addSampleWeight(samples, 'Others', "DYGto2LG-1Jets_Bin-MLL-50", vg_vgs_weight)
+addSampleWeight(samples, 'Others', "WGtoLNuG-1J", vg_vgs_weight)
 
 # Multiboson
 files = nanoGetSampleFiles(mcDirectory, 'WWW') + \
@@ -242,6 +270,7 @@ samples['VVV'] = {
     'weight': mcCommonWeight,
     'FilesPerJob': 5,
 }
+
 
 ### ggH -> WW
 files = nanoGetSampleFiles(mcDirectory, 'GluGluHToWWTo2L2Nu_M125')
@@ -260,6 +289,7 @@ samples['qqH_hww'] = {
     'weight': f"{mcCommonWeight} * {HiggsXS.GetHiggsProdXS('vbfH', '125.38')} / 4.067",
     'FilesPerJob': 10,
 }
+
 
 ### ZH H->WW
 files = nanoGetSampleFiles(mcDirectory, 'ZH_Zto2L_Hto2Wto2L2Nu_M125') + \
@@ -298,7 +328,7 @@ addSampleWeight(samples, 'WH_hww', "HWminusJ_HToWWTo2L2Nu_WToLNu_M125", f"{Higgs
 addSampleWeight(samples, 'WH_hww', "HWminusJ_HToWWTo2L2Nu_WTo2Q_M125", f"{HiggsXS.GetHiggsProdXS('HWminus', '125.38')} / 0.5620")
 
 ### ttH -> WW
-files = nanoGetSampleFiles(mcDirectory, 'ttHToNonbb_M125')
+files = nanoGetSampleFiles(mcDirectory, 'TTHtoNon2B')
 
 samples['ttH_hww'] = {
     'name':   files,
@@ -378,7 +408,7 @@ for _, sd in DataRun:
     samples['Fake']['name'].extend(files)
     addSampleWeight(samples, 'Fake', datatag, DataTrig[pd])
 
-samples['Fake']['subsamples'] = {
-  'e': 'abs(Lepton_pdgId[1]) == 11',
-  'm': 'abs(Lepton_pdgId[1]) == 13'
-}
+#samples['Fake']['subsamples'] = {
+#  'e': 'abs(Lepton_pdgId[1]) == 11',
+#  'm': 'abs(Lepton_pdgId[1]) == 13'
+#}

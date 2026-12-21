@@ -24,7 +24,7 @@ cuts['hww_sr']  = {
       '0j_pt2ge20' : ' Lepton_pt[1]>=20 && zeroJet',
       #
       '0j_pt2lt20' : 'Lepton_pt[1]<20 && zeroJet',
-      #
+      
       '1j_pt2ge20' : ' Lepton_pt[1]>=20 && oneJet && Alt(CleanJet_pt,1,0)<30',
       #
       '1j_pt2lt20' : ' Lepton_pt[1]<20 && oneJet && Alt(CleanJet_pt,1,0)<30',
@@ -32,6 +32,7 @@ cuts['hww_sr']  = {
       '2j' : ' (mjj<65 || mjj>105) && mjj<120 && multiJet',
    }
 }
+
 
 cuts['wwcr']  = {
    'expr': 'wwcr',

@@ -12,44 +12,6 @@ cuts2j = _mergedCuts
 
 variables = {}
 
-# SNN
-variables['classvbf_SNN'] = { 
-    'name': 'vbf_clf[0]',
-    #'range' : ([0.25, 0.517, 0.599, 0.67, 0.74, 0.795, 0.865, 0.908, 1.],),
-    #'range' : ([0,0.545,0.635,0.695,0.745,0.785,1.],),
-    'range' : (100, 0., 1.),
-    'xaxis' : 'SNN discriminant vbf',
-    'fold'  : 3,
-    'blind'   :  dict([(cut, 'full') for cut in cuts2j if 'hww_sr' in cut])
-}
-
-variables['classtop_SNN'] = { 
-    'name': 'vbf_clf[2]',
-    'range' : (15,0.25,1.),
-    'xaxis' : 'SNN discriminant top',
-    'fold'  : 3,
-    'blind'   :  dict([(cut, 'full') for cut in cuts2j if 'hww_sr' in cut])
-
-}
-
-variables['classww_SNN'] = { 
-    'name': 'vbf_clf[3]',
-    'range' : (15,0.25,1.),
-    'xaxis' : 'SNN discriminant ww',
-    'fold'  : 3,
-    'blind'   :  dict([(cut, 'full') for cut in cuts2j if 'hww_sr' in cut])
-}
-
-
-variables['classggh_SNN'] = { 
-    'name': 'vbf_clf[1]',
-    #'range' : ([0.,0.485, 0.555, 0.615, 0.665, 0.715, 0.7750, 0.865, 1.],),
-    'range' : (15,0.25,1.),
-    'xaxis' : 'SNN discriminant ggh',
-    'fold'  : 3,
-    'blind'   :  dict([(cut, 'full') for cut in cuts2j if 'hww_sr' in cut])
-}
-
 variables['events'] = {
     'name'  : '1',      
     'range' : (1,0,2),  
@@ -57,7 +19,22 @@ variables['events'] = {
     'fold'  : 3,
     'blind'   :  dict([(cut, 'full') for cut in cuts2j if 'hww_sr' in cut])
 }
-"""
+
+variables['inferno_clf'] = {
+    'name'  : 'inferno_clf',            
+    'range' : (10, 0.0, 1.0),          
+    'xaxis' : 'INFERNO discriminant', 
+    'fold'  : 3,
+    'blind' : dict([(cut, 'full') for cut in cuts2j if 'hww_sr' in cut])
+}
+
+variables['inferno_clf_fine_binning'] = {
+    'name'  : 'inferno_clf',            
+    'range' : (100, 0.0, 1.0),          
+    'xaxis' : 'INFERNO discriminant', 
+    'fold'  : 3,
+    'blind' : dict([(cut, 'full') for cut in cuts2j if 'hww_sr' in cut])
+}
 
 variables['mjj']  = {
     'name': 'mjj',
@@ -246,4 +223,3 @@ variables['mlj22'] = {
      'fold'  : 3,
      'blind'   :  dict([(cut, 'full') for cut in cuts2j if 'hww_sr' in cut])
 }
-"""

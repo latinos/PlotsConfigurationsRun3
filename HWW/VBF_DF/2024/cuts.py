@@ -18,11 +18,15 @@ preselections = ' mll > 12 \
 cuts['hww_sr']  = {
    'expr': 'sr',
    'categories' : {
-      #'inc' : 'multiJet',
-      '2j_vbflike' : 'multiJet && vbflike',
-      '2j_gghlike' : 'multiJet && gghlike',
-      '2j_toplike' : 'multiJet && toplike',
-      '2j_wwlike' : 'multiJet && wwlike',
+      '2j' : 'multiJet',
+      #'2j_vbflike' : 'multiJet && vbflike',
+      #'2j_gghlike' : 'multiJet && gghlike',
+      #'2j_toplike' : 'multiJet && toplike',
+      #'2j_wwlike' : 'multiJet && wwlike',
+      #'2j_vbflike_dbnn' : 'multiJet && vbflike_dbnn',
+      #'2j_gghlike_dbnn' : 'multiJet && gghlike_dbnn',
+      #'2j_toplike_dbnn' : 'multiJet && toplike_dbnn',
+      #'2j_wwlike_dbnn' : 'multiJet && wwlike_dbnn',
    }
 }
 
@@ -41,6 +45,7 @@ cuts['topcr']  = {
       '2j' : 'multiJet',
    }
 }
+
 #
 ##cuts['wwcr']  = {
 ##   'expr': 'wwcr',

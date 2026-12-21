@@ -1,5 +1,4 @@
 import os
-import copy
 import inspect
 import ROOT
 import json
@@ -17,14 +16,14 @@ print(macros)
 print(fakerates)
 print(btagmaps)
 
-
-aliases = {}
 aliases = OrderedDict()
 
 mc     = [skey for skey in samples if skey not in ('Fake', 'DATA')]
 mc_emb = [skey for skey in samples if skey not in ('Fake', 'DATA')]
 
-with open('/afs/cern.ch/user/s/squinto/private/work/PlotsConfigurationRun3/HWW/ggH_DF/2022EE/THU/NormTHU.json', 'r') as f:
+# THU normalizations are shared with the ggH_DF configuration
+normTHUFile = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(configurations))), 'ggH_DF', '2022EE', 'THU', 'NormTHU.json')
+with open(normTHUFile, 'r') as f:
     NormTHU = json.load(f)
 
 for sample in NormTHU.keys():
@@ -121,15 +120,6 @@ aliases['noJetInHorn'] = {
     'expr' : 'Sum(CleanJet_pt > 30 && CleanJet_pt < 50 && abs(CleanJet_eta) > 2.5 && abs(CleanJet_eta) < 3.0) == 0',
 }
 
-Tag = 'ele_'+eleWP+'_mu_'+muWP
-
-# Lepton Cone pt
-#aliases['Lepton_conept'] = {
-#    'expr': 'LeptonConePt(Lepton_pt, Lepton_pdgId, Lepton_electronIdx, Lepton_muonIdx, Electron_jetRelIso, Muon_jetRelIso)',
-#    'linesToAdd': [f'#include "{macros}LeptonConePt_class.cc"'],
-#    'samples': mc + ['Fake', 'DATA', 'DATA_unprescaled']
-#}
-
 # Fake leptons transfer factor
 aliases['fakeW'] = {
     'linesToAdd'     : [f'#include "{macros}fake_rate_reader_class.cc"'],
@@ -225,7 +215,6 @@ for flavour in ['bc', 'light']:
             'samples' : mc,
         }
 
-
 # B tagging selections and scale factors
 aliases['bVeto'] = {
     'expr': f'Sum(CleanJet_pt > 20. && abs(CleanJet_eta) < 2.5 && Take(Jet_btag{bAlgo}, CleanJet_jetIdx) > {bWP}) == 0'
@@ -234,7 +223,6 @@ aliases['bVeto'] = {
 aliases['bReq'] = { 
     'expr': f'Sum(CleanJet_pt > 30. && abs(CleanJet_eta) < 2.5 && Take(Jet_btag{bAlgo}, CleanJet_jetIdx) > {bWP}) >= 1'
 }
-
 
 # CR definition
 aliases['topcr'] = {
@@ -275,56 +263,17 @@ aliases['SFweightMuDown'] = {
     'samples': mc
 }
 
-aliases['ht_nn'] = {
-    'expr' : 'ht',
+aliases['Ctot'] = {
+    'expr': 'log((abs(2*Lepton_eta[0]-CleanJet_eta[0]-CleanJet_eta[1])+abs(2*Lepton_eta[1]-CleanJet_eta[0]-CleanJet_eta[1]))/detajj)',
     'afterNuis' : True
 }
 
-aliases['dphillmet_nn'] = {
-    'expr' : 'dphillmet',
-    'afterNuis' : True
-}
-
-# Additional variables for VBF-like category definition
 aliases['m_lj'] = {
   'linesToAdd': [f'#include "{macros}m_lj.cc"'],
   'class': 'm_lj',
   'args': 'CleanJet_pt, CleanJet_eta, CleanJet_phi, CleanJet_jetIdx, Jet_mass, Lepton_pt, Lepton_eta, Lepton_phi',
-  'afterNuis': False,
+  'afterNuis': True,
   #'samples': mc
-}
-
-aliases['vbf_clf'] = {
-    'linesToAdd': [f'#include "{macros}vbf_clf.cc"'],
-    'class': 'vbf_clf',
-    'args': 'detajj, dphill, drll, mjj, ht, mth, mll, PuppiMET_pt, \
-            Alt(CleanJet_eta, 0, -99), Alt(CleanJet_eta, 1, -99), \
-            Alt(CleanJet_pt, 0, -99), Alt(CleanJet_pt, 1, -99), \
-            dphillmet, ptll, \
-            log((abs(2*Lepton_eta[0]-CleanJet_eta[0]-CleanJet_eta[1])+abs(2*Lepton_eta[1]-CleanJet_eta[0]-CleanJet_eta[1]))/detajj), \
-            m_lj[0], m_lj[1], m_lj[2], m_lj[3], \
-            Lepton_eta[0], Lepton_eta[1], Lepton_pt[0], Lepton_pt[1]',
-    'afterNuis': True
-}
-
-aliases['vbflike'] = { 
-    'expr': '(vbf_clf[0] > vbf_clf[1]) && (vbf_clf[0] > vbf_clf[2]) && (vbf_clf[0] > vbf_clf[3])',
-    'afterNuis': True
-}
-
-aliases['toplike'] = { 
-    'expr': '(vbf_clf[2] > vbf_clf[0]) && (vbf_clf[2] > vbf_clf[1]) && (vbf_clf[2] > vbf_clf[3])',
-    'afterNuis': True
-}
-
-aliases['wwlike'] = { 
-    'expr': '(vbf_clf[3] > vbf_clf[0]) && (vbf_clf[3] > vbf_clf[1]) && (vbf_clf[3] > vbf_clf[2])',
-    'afterNuis': True
-}
-
-aliases['gghlike'] = { 
-    'expr': '(vbf_clf[1] > vbf_clf[0]) && (vbf_clf[1] > vbf_clf[2]) && (vbf_clf[1] > vbf_clf[3])',
-    'afterNuis': True
 }
 
 thus = [
@@ -345,4 +294,17 @@ aliases['qqH_EWK'] = {
     'linesToProcess': ["ROOT.gInterpreter.ProcessLine('QQHEWKUncertainty qqhUnc_THU_qqH_EWK = QQHEWKUncertainty(false);')"],
     'expr': 'qqhUnc_THU_qqH_EWK(HTXS_stage1_1_fine_cat_pTjet30GeV)',
     'samples': ['qqH_hww']
+}
+
+aliases['inferno_clf'] = {
+    'linesToAdd': [f'#include "{macros}inferno.cc"'],
+    'class': 'inferno_clf',
+    'args': 'detajj, dphill, drll, mjj, ht, mth, mll, PuppiMET_pt, \
+            Alt(CleanJet_eta, 0, -99), Alt(CleanJet_eta, 1, -99), \
+            Alt(CleanJet_pt, 0, -99), Alt(CleanJet_pt, 1, -99), \
+            dphillmet, ptll, \
+            Ctot, \
+            m_lj[0], m_lj[1], m_lj[2], m_lj[3], \
+            Lepton_eta[0], Lepton_eta[1], Lepton_pt[0], Lepton_pt[1]',
+    'afterNuis': True
 }

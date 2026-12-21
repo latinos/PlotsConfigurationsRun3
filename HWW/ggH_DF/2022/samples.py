@@ -141,7 +141,7 @@ files = nanoGetSampleFiles(mcDirectory, 'TTTo2L2Nu') + \
 samples['top'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'FilesPerJob': 3,
+    'FilesPerJob': 10,
 }
 
 addSampleWeight(samples,'top','TTTo2L2Nu','Top_pTrw')
@@ -171,6 +171,7 @@ samples['ggWW'] = {
     'FilesPerJob': 15,
 }
 
+"""
 # VZ
 files = nanoGetSampleFiles(mcDirectory, 'WZTo3LNu') + \
         nanoGetSampleFiles(mcDirectory, 'ZZ')
@@ -178,7 +179,7 @@ files = nanoGetSampleFiles(mcDirectory, 'WZTo3LNu') + \
 samples['VZ'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'FilesPerJob': 30,
+    'FilesPerJob': 10,
 }
 
 addSampleWeight(samples, 'VZ', "WZTo3LNu", "Gen_ZGstar_mass >= 50")
@@ -200,7 +201,7 @@ files = nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-4to50_PTG-10to100_ex
 samples['Vg'] = {
     'name': files,
     'weight': mcCommonWeightNoMatch + '*(Gen_ZGstar_mass <= 0)',
-    'FilesPerJob': 50,
+    'FilesPerJob': 10,
 }
 
 # Vg*
@@ -218,7 +219,7 @@ files = nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-4to50_PTG-10to100_ex
 samples['VgS'] = {
     'name': files,
     'weight': mcCommonWeight,
-    'FilesPerJob': 50,
+    'FilesPerJob': 10,
 }
 
 addSampleWeight(samples, 'VgS', "DYGto2LG-1Jets_MLL-4to50_PTG-10to100_ext1", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
@@ -231,7 +232,44 @@ addSampleWeight(samples, 'VgS', "DYGto2LG-1Jets_MLL-50_PTG-400to600", "(Gen_ZGst
 addSampleWeight(samples, 'VgS', "DYGto2LG-1Jets_MLL-50_PTG-600", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
 addSampleWeight(samples, 'VgS', "WGtoLNuG-1J", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
 addSampleWeight(samples, 'VgS', "WZTo3LNu", "(Gen_ZGstar_mass >= 4 && Gen_ZGstar_mass < 50)")
+"""
 
+# Others (VZ, Vg, VgS)
+
+# Definiamo un peso base neutro, privo delle variabili PromptGenLepMatch
+othersBaseWeight = 'XSWeight*METFilter_Common*SFweight'
+
+files = nanoGetSampleFiles(mcDirectory, 'WZTo3LNu') + \
+        nanoGetSampleFiles(mcDirectory, 'ZZ') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-4to50_PTG-10to100_ext1') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-4to50_PTG-100to200') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-4to50_PTG-200') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-10to100') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-100to200') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-200to400') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-400to600') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-600') + \
+        nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J')
+
+samples['Others'] = {
+    'name': files,
+    'weight': othersBaseWeight,
+    'FilesPerJob': 10,
+}
+
+addSampleWeight(samples, 'Others', "WZTo3LNu", "PromptGenLepMatch2l * (Gen_ZGstar_mass >= 4)")
+addSampleWeight(samples, 'Others', "ZZ", "PromptGenLepMatch2l")
+
+vg_vgs_weight = "(Gen_ZGstar_mass <= 0) * PromptGenLepMatch1l + (Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4) * PromptGenLepMatch2l"
+
+for dyg_wg_samp in [
+    "DYGto2LG-1Jets_MLL-4to50_PTG-10to100_ext1", "DYGto2LG-1Jets_MLL-4to50_PTG-100to200",
+    "DYGto2LG-1Jets_MLL-4to50_PTG-200", "DYGto2LG-1Jets_MLL-50_PTG-10to100",
+    "DYGto2LG-1Jets_MLL-50_PTG-100to200", "DYGto2LG-1Jets_MLL-50_PTG-200to400",
+    "DYGto2LG-1Jets_MLL-50_PTG-400to600", "DYGto2LG-1Jets_MLL-50_PTG-600",
+    "WGtoLNuG-1J"
+]:
+    addSampleWeight(samples, 'Others', dyg_wg_samp, vg_vgs_weight)
 
 # Multiboson
 files = nanoGetSampleFiles(mcDirectory, 'WWW') + \
@@ -367,7 +405,7 @@ for _, sd in DataRun:
     samples['Fake']['name'].extend(files)
     addSampleWeight(samples, 'Fake', datatag, DataTrig[pd])
 
-samples['Fake']['subsamples'] = {
-  'e': 'abs(Lepton_pdgId[1]) == 11',
-  'm': 'abs(Lepton_pdgId[1]) == 13'
-}
+#samples['Fake']['subsamples'] = {
+#  'e': 'abs(Lepton_pdgId[1]) == 11',
+#  'm': 'abs(Lepton_pdgId[1]) == 13'
+#}

@@ -338,7 +338,7 @@ public:
 		float fakeWeight_3lstatEleUp = GetFR_3l(Lepton_pt[0], Lepton_eta[0], Lepton_pdgId[0], isTight_[0],
 												Lepton_pt[1], Lepton_eta[1], Lepton_pdgId[1], isTight_[1],
 												Lepton_pt[2], Lepton_eta[2], Lepton_pdgId[2], isTight_[2],
-												fake_rate_ele_30_, fake_rate_muon_30_, "ElUp");
+												fake_rate_ele_30_, fake_rate_muon_30_, "EleUp");
 		
 		float fakeWeightstatEleUp = fakeWeight_3lstatEleUp / fakeWeight_3l;
 		
@@ -350,7 +350,7 @@ public:
 		float fakeWeight_3lstatEleDown = GetFR_3l(Lepton_pt[0], Lepton_eta[0], Lepton_pdgId[0], isTight_[0],
 												  Lepton_pt[1], Lepton_eta[1], Lepton_pdgId[1], isTight_[1],
 												  Lepton_pt[2], Lepton_eta[2], Lepton_pdgId[2], isTight_[2],
-												  fake_rate_ele_30_, fake_rate_muon_30_, "ElDown");
+												  fake_rate_ele_30_, fake_rate_muon_30_, "EleDown");
       
 		float fakeWeightstatEleDown = fakeWeight_3lstatEleDown / fakeWeight_3l;
 		
@@ -523,8 +523,8 @@ fake_rate_reader::GetFR_2l( double pt1 , double eta1, double pdg1, double isTigh
     f1  = std::get<0>(f);
     fE1 = std::get<1>(f);
 
-    if      (stat == "ElUp")   f1 = f1 + fE1;
-    else if (stat == "ElDown") f1 = f1 - fE1; 
+    if      (stat == "EleUp")   f1 = f1 + fE1;
+    else if (stat == "EleDown") f1 = f1 - fE1; 
   }
   // case muon
   else if (abs(pdg1) == 13){
@@ -549,8 +549,8 @@ fake_rate_reader::GetFR_2l( double pt1 , double eta1, double pdg1, double isTigh
     f2  = std::get<0>(f);
     fE2 = std::get<1>(f);
 
-    if      (stat == "ElUp")   f2 = f2 + fE2;
-    else if (stat == "ElDown") f2 = f2 - fE2; 
+    if      (stat == "EleUp")   f2 = f2 + fE2;
+    else if (stat == "EleDown") f2 = f2 - fE2; 
   }
   // case muon
   else if (abs(pdg2) == 13){
@@ -664,8 +664,8 @@ fake_rate_reader::GetFR_3l( double pt1 , double eta1, double pdg1, double isTigh
     f1  = std::get<0>(f);
     fE1 = std::get<1>(f);
 
-    if      (stat == "ElUp")   f1 = f1 + fE1;
-    else if (stat == "ElDown") f1 = f1 - fE1; 
+    if      (stat == "EleUp")   f1 = f1 + fE1;
+    else if (stat == "EleDown") f1 = f1 - fE1; 
   }
   // case muon
   else if (abs(pdg1) == 13){
@@ -690,8 +690,8 @@ fake_rate_reader::GetFR_3l( double pt1 , double eta1, double pdg1, double isTigh
     f2  = std::get<0>(f);
     fE2 = std::get<1>(f);
 
-    if      (stat == "ElUp")   f2 = f2 + fE2;
-    else if (stat == "ElDown") f2 = f2 - fE2; 
+    if      (stat == "EleUp")   f2 = f2 + fE2;
+    else if (stat == "EleDown") f2 = f2 - fE2; 
   }
   // case muon
   else if (abs(pdg2) == 13){
@@ -716,8 +716,8 @@ fake_rate_reader::GetFR_3l( double pt1 , double eta1, double pdg1, double isTigh
     f3  = std::get<0>(f);
     fE3 = std::get<1>(f);
 
-    if      (stat == "ElUp")   f3 = f3 + fE3;
-    else if (stat == "ElDown") f3 = f3 - fE3; 
+    if      (stat == "EleUp")   f3 = f3 + fE3;
+    else if (stat == "EleDown") f3 = f3 - fE3; 
   }
   // case muon
   else if (abs(pdg3) == 13){

@@ -175,6 +175,7 @@ samples['ggWW'] = {
     'FilesPerJob': 15,
 }
 
+"""
 # VZ
 files = nanoGetSampleFiles(mcDirectory, 'WZTo3LNu') + \
         nanoGetSampleFiles(mcDirectory, 'ZZ')
@@ -235,7 +236,47 @@ addSampleWeight(samples, 'VgS', "DYGto2LG-1Jets_MLL-50_PTG-400to600", "(Gen_ZGst
 addSampleWeight(samples, 'VgS', "DYGto2LG-1Jets_MLL-50_PTG-600", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
 addSampleWeight(samples, 'VgS', "WGtoLNuG-1J", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
 addSampleWeight(samples, 'VgS', "WZTo3LNu", "(Gen_ZGstar_mass >= 4 && Gen_ZGstar_mass < 50)")
+"""
 
+# Others (VZ, Vg, VgS)
+
+othersBaseWeight = 'XSWeight*METFilter_Common*SFweight'
+
+files = nanoGetSampleFiles(mcDirectory, 'WZTo3LNu') + \
+        nanoGetSampleFiles(mcDirectory, 'ZZ') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-4to50_PTG-10to100') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-4to50_PTG-100to200') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-4to50_PTG-200') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-10to100') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-100to200') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-200to400') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-400to600') + \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-600') + \
+        nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J') 
+
+samples['Others'] = {
+    'name': files,
+    'weight': othersBaseWeight,
+    'FilesPerJob': 50,
+}
+
+addSampleWeight(samples, 'Others', "WZTo3LNu", "PromptGenLepMatch2l * (Gen_ZGstar_mass >= 4)")
+addSampleWeight(samples, 'Others', "ZZ", "PromptGenLepMatch2l")
+
+vg_vgs_weight = "(Gen_ZGstar_mass <= 0) * PromptGenLepMatch1l + (Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4) * PromptGenLepMatch2l"
+
+for dyg_wg_samp in [
+    "DYGto2LG-1Jets_MLL-4to50_PTG-10to100",
+    "DYGto2LG-1Jets_MLL-4to50_PTG-100to200",
+    "DYGto2LG-1Jets_MLL-4to50_PTG-200",
+    "DYGto2LG-1Jets_MLL-50_PTG-10to100",
+    "DYGto2LG-1Jets_MLL-50_PTG-100to200",
+    "DYGto2LG-1Jets_MLL-50_PTG-200to400",
+    "DYGto2LG-1Jets_MLL-50_PTG-400to600",
+    "DYGto2LG-1Jets_MLL-50_PTG-600",
+    "WGtoLNuG-1J"
+]:
+    addSampleWeight(samples, 'Others', dyg_wg_samp, vg_vgs_weight)
 
 # Multiboson
 files = nanoGetSampleFiles(mcDirectory, 'WWW') + \
@@ -286,9 +327,9 @@ samples['ggZH_hww'] = {
 
 ### WH H->WW
 files = nanoGetSampleFiles(mcDirectory, 'HWplusJ_HToWWTo2L2Nu_WToLNu_M125') + \
+        nanoGetSampleFiles(mcDirectory, 'HWplusJ_HToWWTo2L2Nu_WTo2Q_M125')  + \
         nanoGetSampleFiles(mcDirectory, 'HWminusJ_HToWWTo2L2Nu_WToLNu_M125') + \
         nanoGetSampleFiles(mcDirectory, 'HWminusJ_HToWWTo2L2Nu_WTo2Q_M125')
-#         nanoGetSampleFiles(mcDirectory, 'HWplusJ_HToWWTo2L2Nu_WTo2Q_M125')  + \ 
 
 samples['WH_hww'] = {
     'name':   files,
@@ -297,12 +338,12 @@ samples['WH_hww'] = {
 }
 
 addSampleWeight(samples, 'WH_hww', "HWplusJ_HToWWTo2L2Nu_WToLNu_M125", f"{HiggsXS.GetHiggsProdXS('HWplus', '125.38')} / 0.8801")
-#addSampleWeight(samples, 'WH_hww', "HWplusJ_HToWWTo2L2Nu_WTo2Q_M125", f"{HiggsXS.GetHiggsProdXS('HWplus', '125.38')} / 0.8801")
+addSampleWeight(samples, 'WH_hww', "HWplusJ_HToWWTo2L2Nu_WTo2Q_M125", f"{HiggsXS.GetHiggsProdXS('HWplus', '125.38')} / 0.8801")
 addSampleWeight(samples, 'WH_hww', "HWminusJ_HToWWTo2L2Nu_WToLNu_M125", f"{HiggsXS.GetHiggsProdXS('HWminus', '125.38')} / 0.5620")
 addSampleWeight(samples, 'WH_hww', "HWminusJ_HToWWTo2L2Nu_WTo2Q_M125", f"{HiggsXS.GetHiggsProdXS('HWminus', '125.38')} / 0.5620")
 
 ### ttH -> WW
-files = nanoGetSampleFiles(mcDirectory, 'ttHToNonbb_M125')
+files = nanoGetSampleFiles(mcDirectory, 'TTHtoNon2B')
 
 samples['ttH_hww'] = {
     'name':   files,
@@ -371,7 +412,7 @@ for _, sd in DataRun:
     samples['Fake']['name'].extend(files)
     addSampleWeight(samples, 'Fake', datatag, DataTrig[pd])
 
-samples['Fake']['subsamples'] = {
-  'e': 'abs(Lepton_pdgId[1]) == 11',
-  'm': 'abs(Lepton_pdgId[1]) == 13'
-}
+#samples['Fake']['subsamples'] = {
+#  'e': 'abs(Lepton_pdgId[1]) == 11',
+#  'm': 'abs(Lepton_pdgId[1]) == 13'
+#}

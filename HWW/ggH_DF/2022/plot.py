@@ -12,7 +12,7 @@ groupPlot['Fake']  = {
     'nameHR' : 'nonprompt',
     'isSignal' : 0,
     'color': '#94a4a2',    # 921 kGray + 1                                                                                                                          
-    'samples'  : ['Fake_e', 'Fake_m']
+    'samples'  : ['Fake']
 }
 
 
@@ -30,7 +30,7 @@ groupPlot['DY']  = {
     'samples'  : ['DY']
 }
 
-
+"""
 groupPlot['Vg']  = {
     'nameHR' : 'V#gamma',
     'isSignal' : 0,
@@ -52,6 +52,14 @@ groupPlot['VZ']  = {
     'isSignal' : 0,
     'color'    : '#a96b59',  
     'samples'  : ['VZ']
+}
+"""
+
+groupPlot['Others']  = {
+    'nameHR' : "others",
+    'isSignal' : 0,
+    'color'    : '#92dadd',  
+    'samples'  : ['Others']
 }
 
 groupPlot['VVV']  = {
@@ -99,15 +107,15 @@ plot['top']  = {
 
 
 
-plot['Fake_e']  = {
-    'nameHR'   : 'nonprompt_e',
-    'color'    : 921,
-    'isSignal' : 0,
-    'isData'   : 0,
-    'scale'    : 1.0,
-}
+#plot['Fake_e']  = {
+#    'nameHR'   : 'nonprompt_e',
+#    'color'    : 921,
+#    'isSignal' : 0,
+#    'isData'   : 0,
+#    'scale'    : 1.0,
+#}
 
-plot['Fake_m']  = {
+plot['Fake']  = {
     'nameHR'   : 'nonprompt_m',
     'color'    : 921,
     'isSignal' : 0,
@@ -132,7 +140,7 @@ plot['ggWW']  = {
     'scale'    : 1.0,
 }
 
-
+"""
 plot['Vg']  = {
     'nameHR'   : 'Vg',
     'color'    : 857,
@@ -149,9 +157,17 @@ plot['VgS']  = {
     'scale'    : 1.0,
 }
 
-
 plot['VZ']  = {
     'nameHR'   : 'VZ',
+    'color'    : '#a96b59',
+    'isSignal' : 0,
+    'isData'   : 0,
+    'scale'    : 1.0,
+}
+"""
+
+plot['Others']  = {
+    'nameHR'   : 'Others',
     'color'    : '#a96b59',
     'isSignal' : 0,
     'isData'   : 0,

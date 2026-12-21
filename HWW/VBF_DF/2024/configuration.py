@@ -1,8 +1,7 @@
 import sys,os
 
 #: tag used to identify the configuration folder version
-#tag = "VBF_DF_2024v15_compare_consistent"
-tag = "VBF_DF_2024v15_for_combination_2307"  
+tag = "VBF_DF_2024v15_2112_CR"  
 
 #: file to use as runner script, default uses mkShapesRDF.shapeAnalysis.runner, otherwise specify path to script
 runnerFile = "default"

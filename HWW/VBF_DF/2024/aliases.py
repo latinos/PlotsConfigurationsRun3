@@ -1,5 +1,4 @@
 import os
-import copy
 import inspect
 import ROOT
 import json
@@ -16,14 +15,14 @@ print(macros)
 print(fakerates)
 print(btagmaps)
 
-
-aliases = {}
 aliases = OrderedDict()
 
 mc     = [skey for skey in samples if skey not in ('Fake', 'DATA')]
 mc_emb = [skey for skey in samples if skey not in ('Fake', 'DATA')]
 
-with open('/afs/cern.ch/user/s/squinto/private/work/PlotsConfigurationRun3/HWW/ggH_DF/2024/THU/NormTHU.json', 'r') as f:
+# THU normalizations are shared with the ggH_DF configuration
+normTHUFile = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(configurations))), 'ggH_DF', '2024', 'THU', 'NormTHU.json')
+with open(normTHUFile, 'r') as f:
     NormTHU = json.load(f)
 
 for sample in NormTHU.keys():
@@ -106,7 +105,6 @@ aliases['Lepton_conept'] = {
     'linesToAdd': [f'#include "{macros}LeptonConePt_class.cc"'],
     'samples': mc + ['Fake', 'DATA', 'DATA_unprescaled']
 }
-
 
 # Fake leptons transfer factor
 aliases['fakeW'] = {
@@ -229,7 +227,6 @@ aliases['wwcr'] = {
     'expr': 'mth > 60 && mtw2 > 30 && mll > 100 && bVeto'
 }
 
-
 # SR definition
 aliases['sr'] = {
     'expr': 'mth > 60 && mth < 125 && mtw2 > 30 && bVeto'
@@ -271,20 +268,9 @@ aliases['m_lj'] = {
   #'samples': mc
 }
 
-aliases['ht_nn'] = {
-    'expr' : 'ht',
-    'afterNuis' : True
-}
-
-aliases['dphillmet_nn'] = {
-    'expr' : 'dphillmet',
-    'afterNuis' : True
-}
-
-# check if mljs and ctot vary here
-aliases['vbf_clf'] = {
-    'linesToAdd': [f'#include "{macros}vbf_clf.cc"'],
-    'class': 'vbf_clf',
+aliases['inferno_clf'] = {
+    'linesToAdd': [f'#include "{macros}inferno.cc"'],
+    'class': 'inferno_clf',
     'args': 'detajj, dphill, drll, mjj, ht, mth, mll, PuppiMET_pt, \
             Alt(CleanJet_eta, 0, -99), Alt(CleanJet_eta, 1, -99), \
             Alt(CleanJet_pt, 0, -99), Alt(CleanJet_pt, 1, -99), \
@@ -294,101 +280,6 @@ aliases['vbf_clf'] = {
             Lepton_eta[0], Lepton_eta[1], Lepton_pt[0], Lepton_pt[1]',
     'afterNuis': True
 }
-
-aliases['dbnn_clf'] = {
-    'linesToAdd': [f'#include "{macros}dbnn_clf_no_mlj.cc"'],
-    'class': 'dbnn_clf',
-    'args': 'event, detajj, dphill, drll, mjj, ht, mth, mll, PuppiMET_pt, \
-            CleanJet_eta[0], CleanJet_eta[1], \
-            CleanJet_pt[0], CleanJet_pt[1], \
-            dphillmet, ptll, Ctot, \
-            Lepton_eta[0], Lepton_eta[1], Lepton_pt[0], Lepton_pt[1]',
-    'afterNuis': True
-}
-
-#aliases['dbnn_clf_relsample_up'] = {
-#    'linesToAdd': [f'#include "{macros}dbnn_clf_no_mlj_up.cc"'],
-#    'class': 'dbnn_clf_up',
-#    'args': 'detajj_jesRegroed_RelativeSample_2024up, dphill_jesRegroed_RelativeSample_2024up, drll_jesRegroed_RelativeSample_2024up, mjj_jesRegroed_RelativeSample_2024up, ht_jesRegroed_RelativeSample_2024up, mth_jesRegroed_RelativeSample_2024up, mll_jesRegroed_RelativeSample_2024up, PuppiMET_pt_jesRegroed_RelativeSample_2024up, \
-#            CleanJet_eta_jesRegroed_RelativeSample_2024up[0], CleanJet_eta_jesRegroed_RelativeSample_2024up[1], \
-#            CleanJet_pt_jesRegroed_RelativeSample_2024up[0], CleanJet_pt_jesRegroed_RelativeSample_2024up[1], \
-#            dphillmet_jesRegroed_RelativeSample_2024up, ptll_jesRegroed_RelativeSample_2024up, \
-#            Lepton_eta[0], Lepton_eta[1], Lepton_pt[0], Lepton_pt[1]',
-#    'afterNuis': True
-#}
-
-"""
-#aliases['dbnn_clf_python'] = {
-
-#    'linesToAdd': [f'#include "{macros}evaluate_dbnn.cc"'],
-#    'class': 'evaluate_dbnn',
-#    'args': 'detajj, dphill, drll, mjj, ht, mth, mll, PuppiMET_pt, \
-#            Alt(CleanJet_eta, 0, -99), Alt(CleanJet_eta, 1, -99), \
-#            Alt(CleanJet_pt, 0, -99), Alt(CleanJet_pt, 1, -99), \
-#            dphillmet, ptll, \
-#            log((abs(2*Lepton_eta[0]-CleanJet_eta[0]-CleanJet_eta[1])+abs(2*Lepton_eta[1]-CleanJet_eta[0]-CleanJet_eta[1]))/detajj), \
-#            m_lj[0], m_lj[1], m_lj[2], m_lj[3], \
-#            Lepton_eta[0], Lepton_eta[1], Lepton_pt[0], Lepton_pt[1]',
-#    'afterNuis': True
-#}
-"""
-
-aliases['vbflike_dbnn'] = { 
-    'expr': '(dbnn_clf[0] > dbnn_clf[1]) && (dbnn_clf[0] > dbnn_clf[2]) && (dbnn_clf[0] > dbnn_clf[3])',
-    'afterNuis': True
-}
-
-aliases['toplike_dbnn'] = { 
-    'expr': '(dbnn_clf[2] > dbnn_clf[0]) && (dbnn_clf[2] > dbnn_clf[1]) && (dbnn_clf[2] > dbnn_clf[3])',
-    'afterNuis': True
-}
-
-aliases['wwlike_dbnn'] = { 
-    'expr': '(dbnn_clf[3] > dbnn_clf[0]) && (dbnn_clf[3] > dbnn_clf[1]) && (dbnn_clf[3] > dbnn_clf[2])',
-    'afterNuis': True
-}
-
-aliases['gghlike_dbnn'] = { 
-    'expr': '(dbnn_clf[1] > dbnn_clf[0]) && (dbnn_clf[1] > dbnn_clf[2]) && (dbnn_clf[1] > dbnn_clf[3])',
-    'afterNuis': True
-}
-
-
-aliases['vbflike'] = { 
-    'expr': '(vbf_clf[0] > vbf_clf[1]) && (vbf_clf[0] > vbf_clf[2]) && (vbf_clf[0] > vbf_clf[3])',
-    'afterNuis': True
-}
-
-aliases['toplike'] = { 
-    'expr': '(vbf_clf[2] > vbf_clf[0]) && (vbf_clf[2] > vbf_clf[1]) && (vbf_clf[2] > vbf_clf[3])',
-    'afterNuis': True
-}
-
-aliases['wwlike'] = { 
-    'expr': '(vbf_clf[3] > vbf_clf[0]) && (vbf_clf[3] > vbf_clf[1]) && (vbf_clf[3] > vbf_clf[2])',
-    'afterNuis': True
-}
-
-aliases['gghlike'] = { 
-    'expr': '(vbf_clf[1] > vbf_clf[0]) && (vbf_clf[1] > vbf_clf[2]) && (vbf_clf[1] > vbf_clf[3])',
-    'afterNuis': True
-}
-"""
-
-aliases['mycleanjet'] = {
-    'linesToAdd': [f'#include "{macros}mycleanjet.cc"'],
-    'class': 'copy_cleanjet_pt',
-    'args': 'CleanJet_pt',
-    'afterNuis': True
-}
-
-aliases['mycleanjet_relsample_up'] = {
-    'linesToAdd': [f'#include "{macros}mycleanjet.cc"'],
-    'class': 'copy_cleanjet_pt',
-    'args': 'CleanJet_pt_jesRegroed_RelativeSample_2024up',
-    'afterNuis': True
-}
-"""
 
 thus = [
     "ggH_res",

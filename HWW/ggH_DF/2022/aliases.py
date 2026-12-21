@@ -238,7 +238,7 @@ aliases['bReq'] = {
 
 # CR definition
 aliases['topcr'] = {
-    'expr': 'mll > 50 && ((zeroJet && !bVeto) || bReq) && mtw2 > 30'
+    'expr': 'mtw2 > 30 && mll > 50 && ((zeroJet && !bVeto) || bReq)'
 }
 aliases['dycr'] = {
     'expr': 'mth < 60 && mll > 40 && mll < 80 && bVeto && mtw2 > 30'
@@ -276,13 +276,42 @@ aliases['SFweightMuDown'] = {
 }
 
 
+aliases['inferno_0j_lt20_3feat'] = {
+    'linesToAdd': [f'#include "{macros}inferno_0j_lt20_3feat_fakes.cc"'],
+    'class': 'inferno_0j_lt20_3feat',
+    'args': 'drll, mll, mth',
+    'afterNuis': True
+}
 
-aliases['ggf_clf'] = {
-    'linesToAdd': [f'#include "{macros}ggf_clf.cc"'],
-    'class': 'ggf_clf',
-    'args': 'dphill, drll, mth, mll, PuppiMET_pt, \
-            Alt(CleanJet_eta, 0, -99) - 9999.9*(CleanJet_pt[0]<30), Alt(CleanJet_eta, 1, -99) - 9999.9*(CleanJet_pt[1]<30), \
-            Alt(CleanJet_pt, 0, -99) - 9999.9*(CleanJet_pt[0]<30), Alt(CleanJet_pt, 1, -99) - 9999.9*(CleanJet_pt[1]<30), \
+aliases['inferno_0j_ge20_3feat'] = {
+    'linesToAdd': [f'#include "{macros}inferno_0j_ge20_3feat_fakes.cc"'],
+    'class': 'inferno_0j_ge20_3feat',
+    'args': 'drll, mll, mth',
+    'afterNuis': True
+}
+
+aliases['inferno_1j_lt20_3feat'] = {
+    'linesToAdd': [f'#include "{macros}inferno_1j_lt20_3feat_fakes.cc"'],
+    'class': 'inferno_1j_lt20_3feat',
+    'args': 'drll, mll, mth',
+    'afterNuis': True
+}
+
+aliases['inferno_1j_ge20_3feat'] = {
+    'linesToAdd': [f'#include "{macros}inferno_1j_ge20_3feat_fakes.cc"'],
+    'class': 'inferno_1j_ge20_3feat',
+    'args': 'drll, mll, mth',
+    'afterNuis': True
+}
+
+aliases['inferno_2j'] = {
+    'linesToAdd': [f'#include "{macros}inferno_2j_binned.cc"'],
+    'class': 'inferno_2j',
+    'args': 'drll, mll, mth, dphill, PuppiMET_pt, \
+            Alt(CleanJet_eta, 0, -99) - 9999.9*(CleanJet_pt[0]<30),  \
+            Alt(CleanJet_pt, 0, -99) - 9999.9*(CleanJet_pt[0]<30), \
+            Alt(CleanJet_eta, 1, -99) - 9999.9*(CleanJet_pt[1]<30), \
+            Alt(CleanJet_pt, 1, -99) - 9999.9*(CleanJet_pt[1]<30), \
             dphillmet, ptll, \
             Lepton_eta[0], Lepton_eta[1], Lepton_pt[0], Lepton_pt[1]',
     'afterNuis': True
