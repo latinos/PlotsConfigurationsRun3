@@ -138,6 +138,18 @@ samples['DY'] = {
     'FilesPerJob': 50
 }
 
+# samples['DY'] = {
+#     'name': files,
+#     'weight': mcCommonWeight3Match,
+#     'FilesPerJob': 50
+# }
+
+# samples['DY_No3Match'] = {
+#     'name': files,
+#     'weight': mcCommonWeightNo3Match,
+#     'FilesPerJob': 50
+# }
+
 # top
 files = nanoGetSampleFiles(mcDirectory, 'TTTo2L2Nu') + \
         nanoGetSampleFiles(mcDirectory, 'TTToSemiLeptonic') + \
@@ -154,6 +166,25 @@ samples['top'] = {
 
 addSampleWeight(samples,'top','TTTo2L2Nu',       'Top_pTrw')
 addSampleWeight(samples,'top','TTToSemiLeptonic','Top_pTrw')
+
+# samples['top'] = {
+#     'name': files,
+#     'weight': mcCommonWeight3Match,
+#     'FilesPerJob': 30,
+# }
+
+# addSampleWeight(samples,'top','TTTo2L2Nu',       'Top_pTrw')
+# addSampleWeight(samples,'top','TTToSemiLeptonic','Top_pTrw')
+
+# samples['top_No3Match'] = {
+#     'name': files,
+#     'weight': mcCommonWeightNo3Match,
+#     'FilesPerJob': 30,
+# }
+
+# addSampleWeight(samples,'top_No3Match','TTTo2L2Nu',       'Top_pTrw')
+# addSampleWeight(samples,'top_No3Match','TTToSemiLeptonic','Top_pTrw')
+
 
 # WW and ggWW
 files = nanoGetSampleFiles(mcDirectory, 'WWTo2L2Nu')
@@ -242,11 +273,11 @@ samples['ZgS'] = {
     'FilesPerJob': 30,
 }
 
-samples['ZgS_No3Match'] = {
-    'name': files,
-    'weight': mcCommonWeightNo3Match + '*((Gen_ZGstar_mass > 0  && Gen_ZGstar_mass < 4))',
-    'FilesPerJob': 30,
-}
+# samples['ZgS_No3Match'] = {
+#     'name': files,
+#     'weight': mcCommonWeightNo3Match + '*((Gen_ZGstar_mass > 0  && Gen_ZGstar_mass < 4))',
+#     'FilesPerJob': 30,
+# }
 
 # addSampleWeight(samples, 'ZgS', "DYGto2LG-1Jets_Bin-MLL-50",    "(Gen_ZGstar_mass > 0  && Gen_ZGstar_mass < 4)")
 # addSampleWeight(samples, 'ZgS', "DYGto2LG-1Jets_Bin-MLL-4to50", "(Gen_ZGstar_mass > 0  && Gen_ZGstar_mass < 4)")

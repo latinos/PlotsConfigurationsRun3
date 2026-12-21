@@ -70,6 +70,14 @@ groupPlot['WZ']  = {
     'samples'  : ['WZ']
 }
 
+# groupPlot['histo_total_postfit_s']  = {
+#     'nameHR'   : "post-fit",
+#     'isSignal' : 0,
+#     'color'    : "#777777", 
+#     'samples'  : ['histo_total_postfit_s']
+# }
+
+
 # groupPlot['Fake']  = {
 #     'nameHR'   : 'nonprompt',
 #     'isSignal' : 0,
@@ -138,6 +146,22 @@ plot['Wg']  = {
     'scale'    : 1.0,
 }
 
+# plot['WZTo3LNu']  = {
+#     'nameHR'   : 'WZTo3LNu',
+#     'color'    : '#25B0F3',
+#     'isSignal' : 0,
+#     'isData'   : 0,
+#     'scale'    : 1.0,
+# }
+
+# plot['WGtoLNuG-1J']  = {
+#     'nameHR'   : 'WGtoLNuG-1J',
+#     'color'    : '#A885EE',
+#     'isSignal' : 0,
+#     'isData'   : 0,
+#     'scale'    : 1.0,
+# }
+
 plot['ZgS']  = {
     'nameHR'   : 'ZgS',
     'color'    : 858,
@@ -169,6 +193,15 @@ plot['WgS']  = {
     'isData'   : 0,
     'scale'    : 1.0,
 }
+
+# plot['histo_total_postfit_s']  = {
+#     'nameHR'   : 'post-fit',
+#     'color'    : "#777777",
+#     'isSignal' : 0,
+#     'isData'   : 0,
+#     'scale'    : 1.0,
+# }
+
 
 # plot['Fake']  = {
 #     'nameHR'   : 'nonprompt',

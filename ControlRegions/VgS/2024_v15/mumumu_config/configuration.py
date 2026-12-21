@@ -26,22 +26,26 @@ aliasesFile = "aliases.py"
 
 #: file with dict of variables
 variablesFile = "variables.py"
+# variablesFile = "variablesLocal.py"
 
 #: file with dict of cuts
 cutsFile = "cuts.py"
 
 #: file with dict of samples
 samplesFile = "samples.py"
+# samplesFile = "samplesLocal.py"
 
 #: file with dict of samples
 plotFile = "plot.py"
+# plotFile = "plotLocal.py"
 
 #: file with dict of structure (used to define combine processes)
 structureFile = "structure.py"
+# structureFile = "structureLocal.py"
 
 # nuisances file for mkDatacards and for mkShape
-# nuisancesFile = "nuisances.py"
-nuisancesFile = "nuisancesLocal.py"
+nuisancesFile = "nuisances.py"
+# nuisancesFile = "nuisancesLocal.py"
 
 
 # minRatio = 0.5

@@ -17,7 +17,11 @@ preselections = 'Alt(Lepton_pt,0,0)>32 \
 cuts['WgS_WtoE_gStoMuMu'] = {
     'expr': '(abs(Lepton_pdgId[0]) == 11 && abs(Lepton_pdgId[1]) == 13 && abs(Lepton_pdgId[2]) == 13) && (Lepton_pdgId[1] * Lepton_pdgId[2] < 0)',
     'categories': {
+        # 'mth_low': 'mth < 60',
         'mth_high': 'mth >= 60',
+        # 'ml2l3_low': 'mll23 <= 10',
+        # 'ml2l3_low_mth_low': 'mll23 <= 10 && mth < 60',
+        # 'ml2l3_low_mth_high': 'mll23 <= 10 && mth >= 60',
         'inc' : '1',
     }
 }
@@ -25,7 +29,11 @@ cuts['WgS_WtoE_gStoMuMu'] = {
 cuts['WgS_WtoE_gStoMuMuSS'] = {
     'expr': '(abs(Lepton_pdgId[0]) == 11 && abs(Lepton_pdgId[1]) == 13 && abs(Lepton_pdgId[2]) == 13) && (Lepton_pdgId[1] * Lepton_pdgId[2] > 0)',
     'categories': {
+        # 'mth_low': 'mth < 60',
         'mth_high': 'mth >= 60',
+        # 'ml2l3_low': 'mll23 <= 10',
+        # 'ml2l3_low_mth_low': 'mll23 <= 10 && mth < 60',
+        # 'ml2l3_low_mth_high': 'mll23 <= 10 && mth >= 60',
         'inc' : '1',
     }
 }

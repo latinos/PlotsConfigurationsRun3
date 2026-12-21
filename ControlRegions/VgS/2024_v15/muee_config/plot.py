@@ -138,6 +138,22 @@ plot['Wg']  = {
     'scale'    : 1.0,
 }
 
+# plot['WZTo3LNu']  = {
+#     'nameHR'   : 'WZTo3LNu',
+#     'color'    : '#25B0F3',
+#     'isSignal' : 0,
+#     'isData'   : 0,
+#     'scale'    : 1.0,
+# }
+
+# plot['WGtoLNuG-1J']  = {
+#     'nameHR'   : 'WGtoLNuG-1J',
+#     'color'    : '#A885EE',
+#     'isSignal' : 0,
+#     'isData'   : 0,
+#     'scale'    : 1.0,
+# }
+
 plot['ZgS']  = {
     'nameHR'   : 'ZgS',
     'color'    : 858,

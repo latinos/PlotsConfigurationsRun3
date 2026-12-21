@@ -43,6 +43,12 @@ structure['Zg']  = {
     'isData'   : 0,
 }
 
+structure['ZZ']  = {
+    'isSignal' : 0,
+    'isData'   : 0,
+}
+
+
 structure['ZgS']  = { 
     'isSignal' : 0,
     'isData'   : 0,
@@ -53,10 +59,10 @@ structure['VVV']  = {
     'isData'   : 0,
 }
 
-structure['Fake']  = {  
-    'isSignal' : 0,
-    'isData'   : 0,                  
-}
+# structure['Fake']  = {  
+#     'isSignal' : 0,
+#     'isData'   : 0,                  
+# }
 
 structure['WgS']  = { 
     'isSignal' : 1,
