@@ -6,47 +6,25 @@ else
     input_dir=/eos/user/${USER:0:1}/${USER}
 fi
 
-
 cd ../scripts/
 
-
+ERA=2024_v15
 MUON_ID=cut_TightID_pfIsoTight_HWW_tthmva_67
-ELE_ID=cutBased_LooseID_tthMVA_Run3
+ELE_ID=cutBased_MediumID_tthMVA_Run3
+TAG=2024v15_${ELE_ID}__mu_${MUON_ID}
 
+INPUT=${input_dir}/rootFiles/FakeRate/2024v15/Dec26/mkShapes__${TAG}.root
+OUT_BASE=/eos/user/s/squinto/FakeRate/Dec26/${ERA}
 
-### Cone pT
+# Prompt rate: independent of the jet pT threshold (checked bin-by-bin), --jet_pt only needed to run the script.
+# The FR file written by these calls is a by-product (pt2_eta2) and is NOT the fake rate to use.
+python mkFakeRate.py --inputFile ${INPUT} --outputFolder ${OUT_BASE}/${MUON_ID} --outputFileName MuonFR_PRrun_pt2eta2.root --jet_pt 20 --flavor muon --variable pt2_eta2 --do_prompt_rate True --outputFileNamePR MuonPR.root
+python mkFakeRate.py --inputFile ${INPUT} --outputFolder ${OUT_BASE}/${ELE_ID}  --outputFileName EleFR_PRrun_pt2eta2.root  --jet_pt 20 --flavor ele  --variable pt2_eta2 --do_prompt_rate True --outputFileNamePR ElePR.root
 
-# Muons
-python mkFakeRate.py --inputFile ${input_dir}/mkShapesRDF_rootfiles/2024v15_${ELE_ID}__mu_${MUON_ID}/rootFile/mkShapes__2024v15_${ELE_ID}__mu_${MUON_ID}.root --outputFolder ../2024_v15/FakeRate_cone_pt/2024_v15_conept/${MUON_ID} --outputFileName MuonFR_jet30.root --jet_pt 30 --flavor muon --variable conept2_eta2 --do_prompt_rate True --outputFileNamePR MuonPR.root
-
-python mkFakeRate.py --inputFile ${input_dir}/mkShapesRDF_rootfiles/2024v15_${ELE_ID}__mu_${MUON_ID}/rootFile/mkShapes__2024v15_${ELE_ID}__mu_${MUON_ID}.root --outputFolder ../2024_v15/FakeRate_cone_pt/2024_v15_conept/${MUON_ID} --outputFileName MuonFR_jet20.root --jet_pt 20 --flavor muon --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/mkShapesRDF_rootfiles/2024v15_${ELE_ID}__mu_${MUON_ID}/rootFile/mkShapes__2024v15_${ELE_ID}__mu_${MUON_ID}.root --outputFolder ../2024_v15/FakeRate_cone_pt/2024_v15_conept/${MUON_ID} --outputFileName MuonFR_jet30.root --jet_pt 30 --flavor muon --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/mkShapesRDF_rootfiles/2024v15_${ELE_ID}__mu_${MUON_ID}/rootFile/mkShapes__2024v15_${ELE_ID}__mu_${MUON_ID}.root --outputFolder ../2024_v15/FakeRate_cone_pt/2024_v15_conept/${MUON_ID} --outputFileName MuonFR_jet40.root --jet_pt 40 --flavor muon --variable conept1_eta1
-
-
-# Electrons
-python mkFakeRate.py --inputFile ${input_dir}/mkShapesRDF_rootfiles/2024v15_${ELE_ID}__mu_${MUON_ID}/rootFile/mkShapes__2024v15_${ELE_ID}__mu_${MUON_ID}.root --outputFolder ../2024_v15/FakeRate_cone_pt/2024_v15_conept/${ELE_ID} --outputFileName EleFR_jet30.root --jet_pt 30 --flavor ele --variable conept2_eta2 --do_prompt_rate True --outputFileNamePR ElePR.root
-
-python mkFakeRate.py --inputFile ${input_dir}/mkShapesRDF_rootfiles/2024v15_${ELE_ID}__mu_${MUON_ID}/rootFile/mkShapes__2024v15_${ELE_ID}__mu_${MUON_ID}.root --outputFolder ../2024_v15/FakeRate_cone_pt/2024_v15_conept/${ELE_ID} --outputFileName EleFR_jet20.root --jet_pt 20 --flavor ele --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/mkShapesRDF_rootfiles/2024v15_${ELE_ID}__mu_${MUON_ID}/rootFile/mkShapes__2024v15_${ELE_ID}__mu_${MUON_ID}.root --outputFolder ../2024_v15/FakeRate_cone_pt/2024_v15_conept/${ELE_ID} --outputFileName EleFR_jet30.root --jet_pt 30 --flavor ele --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/mkShapesRDF_rootfiles/2024v15_${ELE_ID}__mu_${MUON_ID}/rootFile/mkShapes__2024v15_${ELE_ID}__mu_${MUON_ID}.root --outputFolder ../2024_v15/FakeRate_cone_pt/2024_v15_conept/${ELE_ID} --outputFileName EleFR_jet40.root --jet_pt 40 --flavor ele --variable conept1_eta1
-
-
-### Lepton pT
-
-# Muons
-python mkFakeRate.py --inputFile ${input_dir}/mkShapesRDF_rootfiles/2024v15_${ELE_ID}__mu_${MUON_ID}/rootFile/mkShapes__2024v15_${ELE_ID}__mu_${MUON_ID}.root --outputFolder ../2024_v15/FakeRate_pt/2024_v15_pt/${MUON_ID} --outputFileName MuonFR_jet30.root --jet_pt 30 --flavor muon --variable pt2_eta2 --do_prompt_rate True --outputFileNamePR MuonPR.root
-
-python mkFakeRate.py --inputFile ${input_dir}/mkShapesRDF_rootfiles/2024v15_${ELE_ID}__mu_${MUON_ID}/rootFile/mkShapes__2024v15_${ELE_ID}__mu_${MUON_ID}.root --outputFolder ../2024_v15/FakeRate_pt/2024_v15_pt/${MUON_ID} --outputFileName MuonFR_jet20.root --jet_pt 20 --flavor muon --variable pt1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/mkShapesRDF_rootfiles/2024v15_${ELE_ID}__mu_${MUON_ID}/rootFile/mkShapes__2024v15_${ELE_ID}__mu_${MUON_ID}.root --outputFolder ../2024_v15/FakeRate_pt/2024_v15_pt/${MUON_ID} --outputFileName MuonFR_jet30.root --jet_pt 30 --flavor muon --variable pt1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/mkShapesRDF_rootfiles/2024v15_${ELE_ID}__mu_${MUON_ID}/rootFile/mkShapes__2024v15_${ELE_ID}__mu_${MUON_ID}.root --outputFolder ../2024_v15/FakeRate_pt/2024_v15_pt/${MUON_ID} --outputFileName MuonFR_jet40.root --jet_pt 40 --flavor muon --variable pt1_eta1
-
-
-# Electrons
-python mkFakeRate.py --inputFile ${input_dir}/mkShapesRDF_rootfiles/2024v15_${ELE_ID}__mu_${MUON_ID}/rootFile/mkShapes__2024v15_${ELE_ID}__mu_${MUON_ID}.root --outputFolder ../2024_v15/FakeRate_pt/2024_v15_pt/${ELE_ID} --outputFileName EleFR_jet30.root --jet_pt 30 --flavor ele --variable pt2_eta2 --do_prompt_rate True --outputFileNamePR ElePR.root
-
-python mkFakeRate.py --inputFile ${input_dir}/mkShapesRDF_rootfiles/2024v15_${ELE_ID}__mu_${MUON_ID}/rootFile/mkShapes__2024v15_${ELE_ID}__mu_${MUON_ID}.root --outputFolder ../2024_v15/FakeRate_pt/2024_v15_pt/${ELE_ID} --outputFileName EleFR_jet20.root --jet_pt 20 --flavor ele --variable pt1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/mkShapesRDF_rootfiles/2024v15_${ELE_ID}__mu_${MUON_ID}/rootFile/mkShapes__2024v15_${ELE_ID}__mu_${MUON_ID}.root --outputFolder ../2024_v15/FakeRate_pt/2024_v15_pt/${ELE_ID} --outputFileName EleFR_jet30.root --jet_pt 30 --flavor ele --variable pt1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/mkShapesRDF_rootfiles/2024v15_${ELE_ID}__mu_${MUON_ID}/rootFile/mkShapes__2024v15_${ELE_ID}__mu_${MUON_ID}.root --outputFolder ../2024_v15/FakeRate_pt/2024_v15_pt/${ELE_ID} --outputFileName EleFR_jet40.root --jet_pt 40 --flavor ele --variable pt1_eta1
+# Fake rates
+for JET_PT in 20 30 40; do
+    python mkFakeRate.py --inputFile ${INPUT} --outputFolder ${OUT_BASE}/${MUON_ID} --outputFileName MuonFR_jet${JET_PT}.root --jet_pt ${JET_PT} --flavor muon --variable pt1_eta1
+    python mkFakeRate.py --inputFile ${INPUT} --outputFolder ${OUT_BASE}/${ELE_ID}  --outputFileName EleFR_jet${JET_PT}.root  --jet_pt ${JET_PT} --flavor ele  --variable pt1_eta1
+done
 
 cd -

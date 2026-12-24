@@ -11,8 +11,8 @@ aliases = OrderedDict()
 
 mc = [skey for skey in samples if skey not in ('Fake', 'DATA')]
 
-# LepCut2l__ele_cutBased_LooseID_tthMVA_Run3__mu_cut_TightID_pfIsoTight_HWW_tthmva_67
-eleWP = 'cutBased_LooseID_tthMVA_Run3'
+# LepCut2l__ele_cutBased_MediumID_tthMVA_Run3__mu_cut_TightID_pfIsoTight_HWW_tthmva_67
+eleWP = 'cutBased_MediumID_tthMVA_Run3'
 muWP  = 'cut_TightID_pfIsoTight_HWW_tthmva_67'
 
 aliases['LepWPCut2l'] = {
@@ -43,7 +43,7 @@ aliases['noJetInHorn'] = {
     'expr' : 'Sum(CleanJet_pt > 30 && CleanJet_pt < 50 && abs(CleanJet_eta) > 2.5 && abs(CleanJet_eta) < 3.0) == 0',
 }
 
-jet_pt_thrs = [10, 15, 20, 25, 30, 35, 40, 45]
+jet_pt_thrs = [20, 30, 40]
 
 for jet_pt_threshold in jet_pt_thrs:
 

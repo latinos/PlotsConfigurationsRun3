@@ -1,5 +1,3 @@
-cd ../scripts/
-
 if [[ "$(uname -a)" == *portal* ]] || [[ "$(uname -a)" == *bms* ]]; then
     echo "We are at KIT!"
     input_dir=/ceph/${USER}
@@ -8,28 +6,25 @@ else
     input_dir=/eos/user/${USER:0:1}/${USER}
 fi
 
-# Muons
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/cut_TightID_pfIsoLoose_HWW_tthmva_67 --outputFileName MuonFR_jet45.root --jet_pt 45 --flavor muon --variable conept2_eta2 --do_prompt_rate True --outputFileNamePR MuonPR.root
+cd ../scripts/
 
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/cut_TightID_pfIsoLoose_HWW_tthmva_67 --outputFileName MuonFR_jet10.root --jet_pt 10 --flavor muon --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/cut_TightID_pfIsoLoose_HWW_tthmva_67 --outputFileName MuonFR_jet15.root --jet_pt 15 --flavor muon --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/cut_TightID_pfIsoLoose_HWW_tthmva_67 --outputFileName MuonFR_jet20.root --jet_pt 20 --flavor muon --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/cut_TightID_pfIsoLoose_HWW_tthmva_67 --outputFileName MuonFR_jet25.root --jet_pt 25 --flavor muon --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/cut_TightID_pfIsoLoose_HWW_tthmva_67 --outputFileName MuonFR_jet30.root --jet_pt 30 --flavor muon --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/cut_TightID_pfIsoLoose_HWW_tthmva_67 --outputFileName MuonFR_jet35.root --jet_pt 35 --flavor muon --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/cut_TightID_pfIsoLoose_HWW_tthmva_67 --outputFileName MuonFR_jet40.root --jet_pt 40 --flavor muon --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/cut_TightID_pfIsoLoose_HWW_tthmva_67 --outputFileName MuonFR_jet45.root --jet_pt 45 --flavor muon --variable conept1_eta1
+ERA=2022_v12
+MUON_ID=cut_TightID_pfIsoTight_HWW_tthmva_67
+ELE_ID=cutBased_MediumID_tthMVA_Run3
+TAG=2022v12_${ELE_ID}__mu_${MUON_ID}
 
-# Electrons
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/mvaWinter22V2Iso_WP90 --outputFileName EleFR_jet45.root --jet_pt 45 --flavor ele --variable conept2_eta2 --do_prompt_rate True --outputFileNamePR ElePR.root
+INPUT=${input_dir}/rootFiles/FakeRate/2022v12/Dec26/mkShapes__${TAG}.root
+OUT_BASE=/eos/user/s/squinto/FakeRate/Dec26/${ERA}
 
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/mvaWinter22V2Iso_WP90 --outputFileName EleFR_jet10.root --jet_pt 10 --flavor ele --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/mvaWinter22V2Iso_WP90 --outputFileName EleFR_jet15.root --jet_pt 15 --flavor ele --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/mvaWinter22V2Iso_WP90 --outputFileName EleFR_jet20.root --jet_pt 20 --flavor ele --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/mvaWinter22V2Iso_WP90 --outputFileName EleFR_jet25.root --jet_pt 25 --flavor ele --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/mvaWinter22V2Iso_WP90 --outputFileName EleFR_jet30.root --jet_pt 30 --flavor ele --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/mvaWinter22V2Iso_WP90 --outputFileName EleFR_jet35.root --jet_pt 35 --flavor ele --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/mvaWinter22V2Iso_WP90 --outputFileName EleFR_jet40.root --jet_pt 40 --flavor ele --variable conept1_eta1
-python mkFakeRate.py --inputFile ${input_dir}/rootFiles/FakeRate/2022v12/rootFiles__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67/mkShapes__2022v12_mvaWinter22V2Iso_WP90__mu_cut_TightID_pfIsoLoose_HWW_tthmva_67.root --outputFolder /eos/user/s/squinto/FakeRate/2022_v12_conept/mvaWinter22V2Iso_WP90 --outputFileName EleFR_jet45.root --jet_pt 45 --flavor ele --variable conept1_eta1
+# Prompt rate: independent of the jet pT threshold (checked bin-by-bin), --jet_pt only needed to run the script.
+# The FR file written by these calls is a by-product (pt2_eta2) and is NOT the fake rate to use.
+python mkFakeRate.py --inputFile ${INPUT} --outputFolder ${OUT_BASE}/${MUON_ID} --outputFileName MuonFR_PRrun_pt2eta2.root --jet_pt 20 --flavor muon --variable pt2_eta2 --do_prompt_rate True --outputFileNamePR MuonPR.root
+python mkFakeRate.py --inputFile ${INPUT} --outputFolder ${OUT_BASE}/${ELE_ID}  --outputFileName EleFR_PRrun_pt2eta2.root  --jet_pt 20 --flavor ele  --variable pt2_eta2 --do_prompt_rate True --outputFileNamePR ElePR.root
+
+# Fake rates
+for JET_PT in 20 30 40; do
+    python mkFakeRate.py --inputFile ${INPUT} --outputFolder ${OUT_BASE}/${MUON_ID} --outputFileName MuonFR_jet${JET_PT}.root --jet_pt ${JET_PT} --flavor muon --variable pt1_eta1
+    python mkFakeRate.py --inputFile ${INPUT} --outputFolder ${OUT_BASE}/${ELE_ID}  --outputFileName EleFR_jet${JET_PT}.root  --jet_pt ${JET_PT} --flavor ele  --variable pt1_eta1
+done
 
 cd -

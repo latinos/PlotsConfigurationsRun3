@@ -11,9 +11,19 @@ sys.argv = argv[:1]
 import optparse
 import math
 from array import array
-import math
 
 import ROOT
+
+
+def get_hist_checked(infile, path):
+    hist = infile.Get(path)
+    if not hist:
+        raise RuntimeError(f"Failed to retrieve histogram '{path}' from input file '{infile.GetName()}'")
+    if not isinstance(hist, ROOT.TH1):
+        raise TypeError(f"Object at '{path}' is not a ROOT.TH1 (got {type(hist)})")
+    hist.SetDirectory(0)
+    return hist
+
 
 if __name__ == '__main__':
 
@@ -26,7 +36,7 @@ if __name__ == '__main__':
     parser.add_option('--outputFolder',     dest='outputFolder',     help='folder where output file is stored',             default='DEFAULT')
     parser.add_option('--outputFileName',   dest='outputFileName',   help='output where histograms are stored',             default='DEFAULT')
     parser.add_option('--jet_pt',           dest='jet_pt',           help='pt threshold of the recoling jet',               default='DEFAULT')
-    parser.add_option('--flavor',           dest='flavor',           help='flavor to inspect (electron or muon)',           default='DEFAULT')
+    parser.add_option('--flavor',           dest='flavor',           help='flavor to inspect (ele or muon)',               default='DEFAULT')
     parser.add_option('--variable',         dest='variable',         help='variable to use',                                default='DEFAULT')
     parser.add_option('--do_prompt_rate',   dest='do_prompt_rate',   help='flag to produce also prompt rate',               default='False')
     parser.add_option('--outputFileNamePR', dest='outputFileNamePR', help='output where prompt rate histograms are stored', default='DEFAULT')
@@ -60,9 +70,10 @@ if __name__ == '__main__':
         raise ValueError("Please insert a valid jet pt threshold")
     jet_pt = opt.jet_pt
 
-    if opt.flavor == 'DEFAULT' :
-        raise ValueError("Please insert a valid lepton flavor to inspect")
-    flavor = opt.flavor
+    if opt.flavor not in ('ele', 'electron', 'muon') :
+        raise ValueError("Please insert a valid lepton flavor to inspect (ele or muon)")
+    flavor_key = 'ele' if opt.flavor == 'electron' else opt.flavor
+    flavor = flavor_key
 
     if opt.variable == 'DEFAULT' :
         raise ValueError("Please insert a variable to use")
@@ -75,13 +86,15 @@ if __name__ == '__main__':
     if opt.do_prompt_rate == 'True' and opt.outputFileNamePR == 'DEFAULT':
         raise ValueError("Please insert a valid output name for the PR output file")
     outputFileNamePR = opt.outputFileNamePR
-    
+
 
     # Open input file
     infile = ROOT.TFile(inputFile)
+    if not infile or infile.IsZombie():
+        raise RuntimeError(f"Failed to open input file '{inputFile}'")
     
     # Create output folder
-    os.system(f'mkdir -p {outputFolder}')
+    os.makedirs(outputFolder, exist_ok=True)
     
     # Create output file
     outputFile = f'{outputFolder}/{outputFileName}'
@@ -130,46 +143,46 @@ if __name__ == '__main__':
     ###################
 
     # QCD region: used for fake rate estimation
-    histo_DATA_QCD_loose = infile.Get(histograms["DATA_QCD_loose"])
-    histo_DATA_QCD_tight = infile.Get(histograms["DATA_QCD_tight"])
+    histo_DATA_QCD_loose = get_hist_checked(infile, histograms["DATA_QCD_loose"])
+    histo_DATA_QCD_tight = get_hist_checked(infile, histograms["DATA_QCD_tight"])
     
     # Zpeak region: used for EWK processes normalization
-    histo_DATA_Zpeak_loose = infile.Get(histograms["DATA_Zpeak_loose"])
-    histo_DATA_Zpeak_tight = infile.Get(histograms["DATA_Zpeak_tight"])
+    histo_DATA_Zpeak_loose = get_hist_checked(infile, histograms["DATA_Zpeak_loose"])
+    histo_DATA_Zpeak_tight = get_hist_checked(infile, histograms["DATA_Zpeak_tight"])
 
     # Unprescaled Zpeak PR region: used for prompt rate measurement
-    histo_DATA_PR_Zpeak_loose = infile.Get(histograms["DATA_Zpeak_PR_loose"])
-    histo_DATA_PR_Zpeak_tight = infile.Get(histograms["DATA_Zpeak_PR_tight"])
+    histo_DATA_PR_Zpeak_loose = get_hist_checked(infile, histograms["DATA_Zpeak_PR_loose"])
+    histo_DATA_PR_Zpeak_tight = get_hist_checked(infile, histograms["DATA_Zpeak_PR_tight"])
     
     #################
     # DY histograms #
     #################
     
     # QCD region: used for fake rate estimation
-    histo_DY_QCD_loose        = infile.Get(histograms["DY_QCD_loose_high_pt"])
-    histo_DY_QCD_loose_low_pt = infile.Get(histograms["DY_QCD_loose_low_pt"])
+    histo_DY_QCD_loose        = get_hist_checked(infile, histograms["DY_QCD_loose_high_pt"])
+    histo_DY_QCD_loose_low_pt = get_hist_checked(infile, histograms["DY_QCD_loose_low_pt"])
     histo_DY_QCD_loose.Add(histo_DY_QCD_loose_low_pt)
     
-    histo_DY_QCD_tight        = infile.Get(histograms["DY_QCD_tight_high_pt"])
-    histo_DY_QCD_tight_low_pt = infile.Get(histograms["DY_QCD_tight_low_pt"])
+    histo_DY_QCD_tight        = get_hist_checked(infile, histograms["DY_QCD_tight_high_pt"])
+    histo_DY_QCD_tight_low_pt = get_hist_checked(infile, histograms["DY_QCD_tight_low_pt"])
     histo_DY_QCD_tight.Add(histo_DY_QCD_tight_low_pt)
 
     # Zpeak region: used for EWK processes normalization
-    histo_DY_Zpeak_loose        = infile.Get(histograms["DY_Zpeak_loose_high_pt"])
-    histo_DY_Zpeak_loose_low_pt = infile.Get(histograms["DY_Zpeak_loose_low_pt"])
+    histo_DY_Zpeak_loose        = get_hist_checked(infile, histograms["DY_Zpeak_loose_high_pt"])
+    histo_DY_Zpeak_loose_low_pt = get_hist_checked(infile, histograms["DY_Zpeak_loose_low_pt"])
     histo_DY_Zpeak_loose.Add(histo_DY_Zpeak_loose_low_pt)
 
-    histo_DY_Zpeak_tight        = infile.Get(histograms["DY_Zpeak_tight_high_pt"])
-    histo_DY_Zpeak_tight_low_pt = infile.Get(histograms["DY_Zpeak_tight_low_pt"])
+    histo_DY_Zpeak_tight        = get_hist_checked(infile, histograms["DY_Zpeak_tight_high_pt"])
+    histo_DY_Zpeak_tight_low_pt = get_hist_checked(infile, histograms["DY_Zpeak_tight_low_pt"])
     histo_DY_Zpeak_tight.Add(histo_DY_Zpeak_tight_low_pt)
 
     # Unprescaled Zpeak PR region: used for prompt rate measurement
-    histo_DY_Zpeak_PR_loose = infile.Get(histograms["DY_Zpeak_PR_loose"])
-    # histo_DY_Zpeak_PR_loose_low_pt = infile.Get(histograms["DY_Zpeak_PR_loose_low_pt"])
+    histo_DY_Zpeak_PR_loose = get_hist_checked(infile, histograms["DY_Zpeak_PR_loose"])
+    # histo_DY_Zpeak_PR_loose_low_pt = get_hist_checked(infile, histograms["DY_Zpeak_PR_loose_low_pt"])
     # histo_DY_Zpeak_PR_loose.Add(histo_DY_Zpeak_PR_loose_low_pt)
 
-    histo_DY_Zpeak_PR_tight = infile.Get(histograms["DY_Zpeak_PR_tight"])
-    # histo_DY_Zpeak_PR_tight_low_pt = infile.Get(histograms["DY_Zpeak_PR_tight_low_pt"])
+    histo_DY_Zpeak_PR_tight = get_hist_checked(infile, histograms["DY_Zpeak_PR_tight"])
+    # histo_DY_Zpeak_PR_tight_low_pt = get_hist_checked(infile, histograms["DY_Zpeak_PR_tight_low_pt"])
     # histo_DY_Zpeak_PR_tight.Add(histo_DY_Zpeak_PR_tight_low_pt)
 
 
@@ -178,29 +191,35 @@ if __name__ == '__main__':
     ####################
     
     # QCD region: used for fake rate estimation
-    histo_WJets_QCD_loose        = infile.Get(histograms["WJets_QCD_loose_high_pt"])
-    histo_WJets_QCD_loose_low_pt = infile.Get(histograms["WJets_QCD_loose_low_pt"])
+    histo_WJets_QCD_loose        = get_hist_checked(infile, histograms["WJets_QCD_loose_high_pt"])
+    histo_WJets_QCD_loose_low_pt = get_hist_checked(infile, histograms["WJets_QCD_loose_low_pt"])
     histo_WJets_QCD_loose.Add(histo_WJets_QCD_loose_low_pt)
 
-    histo_WJets_QCD_tight        = infile.Get(histograms["WJets_QCD_tight_high_pt"])
-    histo_WJets_QCD_tight_low_pt = infile.Get(histograms["WJets_QCD_tight_low_pt"])
+    histo_WJets_QCD_tight        = get_hist_checked(infile, histograms["WJets_QCD_tight_high_pt"])
+    histo_WJets_QCD_tight_low_pt = get_hist_checked(infile, histograms["WJets_QCD_tight_low_pt"])
     histo_WJets_QCD_tight.Add(histo_WJets_QCD_tight_low_pt)
 
+    infile.Close()
+
     # Prepare histograms with EWK subtraction applied
-    histo_DATA_QCD_loose_EWKsub = histo_DATA_QCD_loose.Clone()
+    histo_DATA_QCD_loose_EWKsub = histo_DATA_QCD_loose.Clone("DATA_QCD_loose_EWKsub")
+    histo_DATA_QCD_loose_EWKsub.SetDirectory(0)
     histo_DATA_QCD_loose_EWKsub.Add(histo_DY_QCD_loose,    -1)
     histo_DATA_QCD_loose_EWKsub.Add(histo_WJets_QCD_loose, -1)
     
-    histo_DATA_QCD_tight_EWKsub = histo_DATA_QCD_tight.Clone()
+    histo_DATA_QCD_tight_EWKsub = histo_DATA_QCD_tight.Clone("DATA_QCD_tight_EWKsub")
+    histo_DATA_QCD_tight_EWKsub.SetDirectory(0)
     histo_DATA_QCD_tight_EWKsub.Add(histo_DY_QCD_tight,    -1)
     histo_DATA_QCD_tight_EWKsub.Add(histo_WJets_QCD_tight, -1)
     
     # EWK 10% variation to consider systematic on EWK subtraction
     ewk_rel_unc = 0.10
 
-    def make_scaled_ewk_sub(loose_data, tight_data, loose_dy, tight_dy, loose_wj, tight_wj, scale):
-        lo = loose_data.Clone()
-        ti = tight_data.Clone()
+    def make_scaled_ewk_sub(loose_data, tight_data, loose_dy, tight_dy, loose_wj, tight_wj, scale, tag):
+        lo = loose_data.Clone(f"{loose_data.GetName()}_scaled_{tag}")
+        ti = tight_data.Clone(f"{tight_data.GetName()}_scaled_{tag}")
+        lo.SetDirectory(0)
+        ti.SetDirectory(0)
         lo.Add(loose_dy, -scale)
         lo.Add(loose_wj, -scale)
         ti.Add(tight_dy, -scale)
@@ -211,13 +230,13 @@ if __name__ == '__main__':
         histo_DATA_QCD_loose,  histo_DATA_QCD_tight,
         histo_DY_QCD_loose,    histo_DY_QCD_tight,
         histo_WJets_QCD_loose, histo_WJets_QCD_tight,
-        1.0 + ewk_rel_unc
+        1.0 + ewk_rel_unc, "up"
     )
     h_lo_dn, h_ti_dn = make_scaled_ewk_sub(
         histo_DATA_QCD_loose,  histo_DATA_QCD_tight,
         histo_DY_QCD_loose,    histo_DY_QCD_tight,
         histo_WJets_QCD_loose, histo_WJets_QCD_tight,
-        1.0 - ewk_rel_unc
+        1.0 - ewk_rel_unc, "dn"
     )
     
     # Bins structure:
@@ -227,7 +246,7 @@ if __name__ == '__main__':
     # eta_bins = 5
     # eta_binning = [0, 0.5, 1.0, 1.5, 2.0, 2.5, 100]
     eta_bins = 2
-    eta_binning = [0, 1.479, 2.5, 100]  # For electrons, we use barrel and endcap regions
+    eta_binning = [0, 1.479, 2.5]  # For electrons, we use barrel and endcap regions
     pt_bins  = 8
     pt_binning = [10, 15, 20, 25, 30, 35, 40, 45, 50, 1000]
     
@@ -242,8 +261,8 @@ if __name__ == '__main__':
     fake_rate_histo_EWKcorr = ROOT.TH2F("FR_pT_eta_EWKcorr","FR_pT_eta_EWKcorr", pt_bins, array('f',pt_binning), eta_bins, array('f',eta_binning))
 
     
-    fake_rate_histo_EWKcorr_up   = ROOT.TH2F("FR_pT_eta_EWKcorr_EWK5Up",   "FR_pT_eta_EWKcorr_EWK5Up",   pt_bins, array('f',pt_binning), eta_bins, array('f',eta_binning))
-    fake_rate_histo_EWKcorr_down = ROOT.TH2F("FR_pT_eta_EWKcorr_EWK5Down", "FR_pT_eta_EWKcorr_EWK5Down", pt_bins, array('f',pt_binning), eta_bins, array('f',eta_binning))
+    fake_rate_histo_EWKcorr_up   = ROOT.TH2F("FR_pT_eta_EWKcorr_EWK10Up",   "FR_pT_eta_EWKcorr_EWK10Up",   pt_bins, array('f',pt_binning), eta_bins, array('f',eta_binning))
+    fake_rate_histo_EWKcorr_down = ROOT.TH2F("FR_pT_eta_EWKcorr_EWK10Down", "FR_pT_eta_EWKcorr_EWK10Down", pt_bins, array('f',pt_binning), eta_bins, array('f',eta_binning))
     
     def safe_ratio(n, d):
         return (n/d) if (d > 0 and n >= 0) else 0.0
@@ -305,7 +324,7 @@ if __name__ == '__main__':
             print(f"Fake rate in bin (pT,abs(eta)) = ({pt_binning[pt_bin-1]}-{pt_binning[pt_bin]},{eta_binning[eta_bin]}-{eta_binning[eta_bin+1]}) = {fake_rate}")
 
             print(f"Fake rate with EWK subtraction in bin (pT,abs(eta)) = ({pt_binning[pt_bin-1]}-{pt_binning[pt_bin]},{eta_binning[eta_bin]}-{eta_binning[eta_bin+1]}) = {fake_rate_EWKsub}")
-            print(f"   EWK5Up = {fr_up} | EWK5Down = {fr_dn}")
+            print(f"   EWK10Up = {fr_up} | EWK10Down = {fr_dn}")
             
     fake_rate_histo_numerator.Write()
     fake_rate_histo_denominator.Write()
@@ -374,7 +393,7 @@ if __name__ == '__main__':
                 print(f"Number of tight events in data: {tight_yields_Zpeak_DATA} - Number of loose events in data: {loose_yields_Zpeak_DATA}")
                 print(f"Prompt rate in bin (pT,abs(eta)) = ({pt_binning[pt_bin-1]}-{pt_binning[pt_bin]},{eta_binning[eta_bin]}-{eta_binning[eta_bin+1]}) = {prompt_rate}")
 
-                print(f"Number of tight events in DY MC: {tight_yields_Zpeak_DY} - Number of loose events in data: {loose_yields_Zpeak_DY}")
+                print(f"Number of tight events in DY MC: {tight_yields_Zpeak_DY} - Number of loose events in DY MC: {loose_yields_Zpeak_DY}")
                 print(f"Prompt rate in bin (pT,abs(eta)) = ({pt_binning[pt_bin-1]}-{pt_binning[pt_bin]},{eta_binning[eta_bin]}-{eta_binning[eta_bin+1]}) = {prompt_rate_MC}")
             
         prompt_rate_histo.Write()
