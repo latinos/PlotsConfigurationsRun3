@@ -21,8 +21,8 @@ If you change `samples.py` or `nuisances.py` in `ggH_DF`, copy the change here t
 | `configuration.py` | tag, output folders, luminosity, list of files to compile |
 | `samples.py`       | MC, data and fake samples with their weights |
 | `aliases.py`       | lepton WP, fake weights, b-tagging, control/signal region definitions, scale factors, THU normalisations, inference-aware discriminant |
-| `cuts.py`          | preselection and regions: `hww_sr`, `dycr`, `topcr` (all in the `2j` category) |
-| `variables.py`     | histograms, including the inference-aware discriminant (`inferno_clf`) used for the fit (signal region is blinded) |
+| `cuts.py`          | preselection and regions: `hww_sr`, `dycr`, `topcr` (`2j` category); `hww_sr` is also split in `2j_{vbf,ggh,top,ww}like` by the SNN |
+| `variables.py`     | histograms, including the inference-aware discriminant (`inference_aware`) and the SNN outputs, used for the fits (signal region is blinded) |
 | `nuisances.py`     | systematic uncertainties |
 | `structure.py`     | which samples are signal/background/data in the datacards |
 | `plot.py`          | colours, grouping and legend for `mkPlot` |
@@ -41,7 +41,8 @@ at least two jets with pT > 30 GeV, `mjj > 120`, and no 30–50 GeV jet in the 2
 | `evaluate_btagSFbc.cc`, `evaluate_btagSFlight.cc` | b-tagging scale factors (efficiency maps from `utils/data/btag`) |
 | `gghuncertainty.cc`, `qqhuncertainty.cc` | ggH and qqH theory uncertainties |
 | `m_lj.cc` | lepton–jet invariant masses (inputs to the inference-aware discriminant) |
-| `inferno.cc` + `generated_code_inferno_top10.h` | inference-aware discriminant (`inferno_clf`) |
+| `../inference_aware_Dec26/inference_aware.cc` + generated header | inference-aware discriminant (Dec26 training, 23 inputs), shared by all eras |
+| `vbf_clf.cc` + `generated_code_snn_vbf_test.h` | SNN multiclassifier (VBF, ggH, top, WW): `class*_SNN` variables and `2j_*like` categories |
 
 ### External inputs
 

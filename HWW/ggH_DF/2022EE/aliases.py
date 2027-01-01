@@ -12,6 +12,7 @@ ROOT.gSystem.Load("libROOTVecOps")
 configurations = os.path.realpath(inspect.getfile(inspect.currentframe()))
 macros = os.path.dirname(configurations) + '/macros/'
 fakerates = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(configurations)))) + '/utils/data/FakeRate'
+utils_macros = os.path.dirname(os.path.dirname(fakerates)) + '/macros'
 btagmaps = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(configurations)))) + '/utils/data/btag'
 print(macros)
 print(fakerates)
@@ -132,18 +133,18 @@ Tag = 'ele_'+eleWP+'_mu_'+muWP
 
 # Fake leptons transfer factor
 aliases['fakeW'] = {
-    'linesToAdd'     : [f'#include "{macros}fake_rate_reader_class.cc"'],
-    'linesToProcess' : [f"ROOT.gInterpreter.ProcessLine('fake_rate_reader fr_reader = fake_rate_reader(\"cutBased_MediumID_tthMVA_Run3\", \"{muWP}\", \"nominal\", 2, \"std\", \"{fakerates}\", \"2022EE_v12_pt\");')"],
+    'linesToAdd'     : [f'#include "{utils_macros}/fake_rate_reader_class_run3.cc"'],
+    'linesToProcess' : [f"ROOT.gInterpreter.ProcessLine('fake_rate_reader fr_reader = fake_rate_reader(\"{eleWP}\", \"{muWP}\", \"nominal\", 2, \"std\", \"{fakerates}\", \"2022EE_v12_pt\");')"],
     'expr'           : f'fr_reader(Lepton_pdgId, Lepton_pt, Lepton_eta, Lepton_isTightMuon_{muWP}, Lepton_isTightElectron_{eleWP}, Lepton_muonIdx, CleanJet_pt, nCleanJet)',
     'samples'        : ['Fake']
 }
 
-for stat in ['','Stat']:
+for stat in ['','Stat','EWK']:
     for lep in ['Ele','Mu']:
         for variation in ['Up','Down']:
             aliases['fakeW'+stat+lep+variation] = {
-                'linesToAdd'     : [f'#include "{macros}fake_rate_reader_class.cc"'],
-                'linesToProcess' : [f"ROOT.gInterpreter.ProcessLine('fake_rate_reader fr_reader{stat}{lep}{variation} = fake_rate_reader(\"cutBased_MediumID_tthMVA_Run3\", \"{muWP}\", \"{stat}{lep}{variation}\", 2, \"std\", \"{fakerates}\", \"2022EE_v12_pt\");')"],
+                'linesToAdd'     : [f'#include "{utils_macros}/fake_rate_reader_class_run3.cc"'],
+                'linesToProcess' : [f"ROOT.gInterpreter.ProcessLine('fake_rate_reader fr_reader{stat}{lep}{variation} = fake_rate_reader(\"{eleWP}\", \"{muWP}\", \"{stat}{lep}{variation}\", 2, \"std\", \"{fakerates}\", \"2022EE_v12_pt\");')"],
                 'expr'           : f'fr_reader{stat}{lep}{variation}(Lepton_pdgId, Lepton_pt, Lepton_eta, Lepton_isTightMuon_{muWP}, Lepton_isTightElectron_{eleWP}, Lepton_muonIdx, CleanJet_pt, nCleanJet)',
                 'samples'        : ['Fake']
             }
@@ -276,44 +277,26 @@ aliases['SFweightMuDown'] = {
 }
 
 
-aliases['inferno_0j_lt20_3feat'] = {
-    'linesToAdd': [f'#include "{macros}inferno_0j_lt20_3feat_fakes.cc"'],
-    'class': 'inferno_0j_lt20_3feat',
-    'args': 'drll, mll, mth',
-    'afterNuis': True
-}
+# Networks are defined through 'expr' and not 'class': the runner applies the suffix variations (JES, MET,
+# lepton scales...) only to the columns it finds in cuts, variables and 'expr' of the aliases. The 'args' of a
+# 'class' alias are not looked at, so inputs that are not plotted (drll, dphill, ...) would stay nominal.
+inference_aware = os.path.dirname(os.path.dirname(configurations)) + '/inference_aware_Dec26/'
 
-aliases['inferno_0j_ge20_3feat'] = {
-    'linesToAdd': [f'#include "{macros}inferno_0j_ge20_3feat_fakes.cc"'],
-    'class': 'inferno_0j_ge20_3feat',
-    'args': 'drll, mll, mth',
-    'afterNuis': True
-}
+# 0 and 1 jet: one network per trailing-lepton pT bin
+for net in ['0j_lt20', '0j_ge20', '1j_lt20', '1j_ge20']:
+    aliases[f'inference_aware_{net}'] = {
+        'linesToAdd': [f'#include "{inference_aware}inference_aware.cc"'],
+        'expr': f'inference_aware_{net}(drll, mll, mth)',
+        'afterNuis': True
+    }
 
-aliases['inferno_1j_lt20_3feat'] = {
-    'linesToAdd': [f'#include "{macros}inferno_1j_lt20_3feat_fakes.cc"'],
-    'class': 'inferno_1j_lt20_3feat',
-    'args': 'drll, mll, mth',
-    'afterNuis': True
-}
-
-aliases['inferno_1j_ge20_3feat'] = {
-    'linesToAdd': [f'#include "{macros}inferno_1j_ge20_3feat_fakes.cc"'],
-    'class': 'inferno_1j_ge20_3feat',
-    'args': 'drll, mll, mth',
-    'afterNuis': True
-}
-
-aliases['inferno_2j'] = {
-    'linesToAdd': [f'#include "{macros}inferno_2j_binned.cc"'],
-    'class': 'inferno_2j',
-    'args': 'drll, mll, mth, dphill, PuppiMET_pt, \
-            Alt(CleanJet_eta, 0, -99) - 9999.9*(CleanJet_pt[0]<30),  \
-            Alt(CleanJet_pt, 0, -99) - 9999.9*(CleanJet_pt[0]<30), \
-            Alt(CleanJet_eta, 1, -99) - 9999.9*(CleanJet_pt[1]<30), \
-            Alt(CleanJet_pt, 1, -99) - 9999.9*(CleanJet_pt[1]<30), \
+aliases['inference_aware_2j'] = {
+    'linesToAdd': [f'#include "{inference_aware}inference_aware.cc"'],
+    'expr': 'inference_aware_2j(drll, mll, mth, dphill, PuppiMET_pt, \
+            Alt(CleanJet_eta, 0, -99), Alt(CleanJet_pt, 0, -99), \
+            Alt(CleanJet_eta, 1, -99), Alt(CleanJet_pt, 1, -99), \
             dphillmet, ptll, \
-            Lepton_eta[0], Lepton_eta[1], Lepton_pt[0], Lepton_pt[1]',
+            Lepton_eta[0], Lepton_eta[1], Lepton_pt[0], Lepton_pt[1])',
     'afterNuis': True
 }
 

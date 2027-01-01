@@ -113,7 +113,7 @@ def loadDefaultOptions(parser, pycfg=None, quiet=False):
         # clean the dictionary to remove globals due to "exec" funcionality
         variables = {k: v for k, v in variables.items() if not (k.startswith('__') and k.endswith('__'))}
 
-        print ("loadDefaultOptions: variables = ", variables.items())
+        # print ("loadDefaultOptions: variables = ", variables.items())
         for opt_name, opt_value in variables.items():
           parser.add_argument('--' + opt_name, default=opt_value)
         return
@@ -137,44 +137,33 @@ class MergerFactory:
         self.all_years = ["2016", "2017", "2018", "2022EE", "2022", "2023BPix", "2023", "2024", "2025", "2026"] # The order is important
 
         for folderHR, folder in foldersToMerge.items():
-            # Look inside the exact directory specified in your merge_configuration file, 
-            # fallback to the global outDir if it's missing.
-            source_dir = folder.get("outDir", outDir)
+            # Getting the input directory from the merge_configuration.py file
+            source_dir = folder.get("inDir", inDir)
             
             old_root_file_name = os.path.join(source_dir, "mkShapes__" + folder["tag"] + ".root")
             new_root_file_name = os.path.join(outDir, "year_" + folderHR + "_histos_" + folder["tag"] + ".root")
-            
-            print(f" Partial: old_root_file_name = {old_root_file_name}")
-            os.system(f"cp {old_root_file_name} {new_root_file_name}")
+            print (" Partial: old_root_file_name = ", old_root_file_name)
+            os.system ("cp " + old_root_file_name + "   " + new_root_file_name )
 
             self._filesIn[folderHR] = new_root_file_name
 
-    def extract_dict(self, filename, var_name, samples_input={}):
-            import os
-            import sys
-            
-            namespace = {
-                'samples': samples_input,
-                'os': os,
-                'sys': sys,
-                'cuts': globals().get('cuts', {}),
-                'categories': globals().get('categories', {}), # <-- Add this line!
-                'nuisances': {},
-                'aliases': {}
-            }
-            
-            try:
-                with open(filename, 'r') as f:
-                    exec(f.read(), namespace, namespace)
-                
-                # If the dict object we want wasn't found or is evaluated to None, fallback to empty dict
-                result = namespace.get(var_name)
-                return result if result is not None else {}
-                
-            except Exception as e:
-                print(f"Error reading {filename}: {e}")
-                return {}  # Return an empty dictionary instead of None to prevent 'NoneType' crashes
-        
+    def extract_dict(self, filename, var_name, **inputs):
+        """Execute a configuration file of an era and return one of its dictionaries"""
+        # what the files of an era expect to find already defined
+        namespace = {
+            'os': os,
+            'sys': sys,
+            'configurations': os.path.realpath(filename),
+        }
+        namespace.update(inputs)
+        with open(filename, 'r') as f:
+            exec(f.read(), namespace, namespace)
+        # an error here has to stop the merge: without the nuisances of the eras
+        # the lnN would be silently replaced by the nominal
+        if not namespace.get(var_name):
+            raise RuntimeError(f"No {var_name} in {filename}")
+        return namespace[var_name]
+
     def getVariedHistos(self, folderHR, folder_name, rootFileIn, sampleName, nuisanceName, nuisance, yearKeys, extra="CMS_") :
         
         nameTemp     = 'histo_' + str(sampleName)
@@ -293,8 +282,9 @@ class MergerFactory:
                             
 
                 if not matched :
-                    histo_up_to_be_summed = rootFileIn.Get(folder_name + "/" + nameTemp)
-                    histo_down_to_be_summed = rootFileIn.Get(folder_name + "/" + nameTemp)
+                    # print(f"Taking nominal value for {nuisanceName} in {folderHR}!")
+                    histo_up_to_be_summed = rootFileIn.Get(folder_name + "/" + nameTemp )
+                    histo_down_to_be_summed = rootFileIn.Get(folder_name + "/" + nameTemp )
                     histo_up_to_be_summed_weights = 1.0
                     histo_down_to_be_summed_weights = 1.0                    
 
@@ -348,13 +338,6 @@ class MergerFactory:
                 histos_to_be_summed.append( rootIn[folderHR].Get(folder_name + "/histo_" + sampleName) )
 
             # print (" start adding ... ")
-            # Clean the list to make sure we only look at valid ROOT objects
-            histos_to_be_summed = [h for h in histos_to_be_summed if h and h.GetName()]
-
-            if not histos_to_be_summed:
-                print(f"Warning: No valid histograms found to sum for this combination. Skipping...")
-                return None # Or whatever default value process_cut_variable is expected to return
-
             summed_histo = histos_to_be_summed[0].Clone()
 
             # print ("type = ", type(summed_histo))
@@ -417,39 +400,30 @@ class MergerFactory:
                 #
                 # if the nuisance has NO effect on a sample, the histograms are not even created, thus it's not possible to merge them
                 #                
-# Ensure we only keep valid ROOT histograms and track their corresponding weights
-                valid_up_data = [
-                    (h, w) for h, w in zip(histos_up_to_be_summed, histos_up_to_be_summed_weights)
-                    if h and hasattr(h, "GetName") and h.GetName()
-                ]
-                valid_down_data = [
-                    (h, w) for h, w in zip(histos_down_to_be_summed, histos_down_to_be_summed_weights)
-                    if h and hasattr(h, "GetName") and h.GetName()
-                ]
+                if len(histos_up_to_be_summed) >= 1:
 
-                if len(valid_up_data) >= 1 and len(valid_down_data) >= 1:
-
-                    # Process UP variations
-                    summed_up_histo = valid_up_data[0][0].Clone()
-                    summed_up_histo.Scale(valid_up_data[0][1])
-                    
-                    for hh, weight in valid_up_data[1:]:
-                        summed_up_histo.Add(hh, weight)
-                        
-                    summed_up_histo.SetName(nameTempUp)
+                    summed_up_histo = histos_up_to_be_summed[0].Clone()
+                    # print ("histos_up_to_be_summed_weights[ 0 ] = ", histos_up_to_be_summed_weights[0])
+                    summed_up_histo.Scale(histos_up_to_be_summed_weights[0])
+                    ihh = 0
+                    for hh in histos_up_to_be_summed[1:] :  # skip first one
+                        ihh += 1
+                        summed_up_histo.Add(hh, histos_up_to_be_summed_weights[ihh])
+                        # print ("histos_up_to_be_summed_weights[", ihh, "] = ", histos_up_to_be_summed_weights[ihh])
+                    # set the name properly, mentioning the nuisance
+                    summed_up_histo.SetName (nameTempUp)
                     summed_up_histo.Write()
 
-                    # Process DOWN variations
-                    summed_down_histo = valid_down_data[0][0].Clone()
-                    summed_down_histo.Scale(valid_down_data[0][1])
-                    
-                    for hh, weight in valid_down_data[1:]:
-                        summed_down_histo.Add(hh, weight)
-                        
-                    summed_down_histo.SetName(nameTempDown)
+                    summed_down_histo = histos_down_to_be_summed[0].Clone()
+                    summed_down_histo.Scale(histos_down_to_be_summed_weights[0])
+                    # print ("histos_down_to_be_summed_weights[ 0 ] = ", histos_down_to_be_summed_weights[0])
+                    ihh = 0
+                    for hh in histos_down_to_be_summed[1:] :  # skip first one
+                        ihh += 1
+                        summed_down_histo.Add(hh, histos_down_to_be_summed_weights[ihh])
+                        # print ("histos_down_to_be_summed_weights[", ihh, "] = ", histos_down_to_be_summed_weights[ihh])
+                    summed_down_histo.SetName (nameTempDown)
                     summed_down_histo.Write()
-                else:
-                    print(f"Warning: Nuisance {nuisanceName} missing valid histograms for sample {sampleName}. Skipping...")
 
         outFile.Close()
         for key in rootIn.keys() :
@@ -507,9 +481,10 @@ class MergerFactory:
             year_samples = foldersToMergeSamplesFiles[folderHR]
             # print ("year_samples = ", year_samples)
             temp_samples = self.extract_dict(year_samples, "samples")
+            temp_cuts = self.extract_dict(os.path.join(os.path.dirname(year_samples), "cuts.py"), "cuts")
             # print ("temp_samples = ", temp_samples)
             # print ("year_nuisances = ", year_nuisances)
-            nuisances = self.extract_dict(year_nuisances, "nuisances", temp_samples)
+            nuisances = self.extract_dict(year_nuisances, "nuisances", samples=temp_samples, cuts=temp_cuts)
             self.all_nuisances[folderHR] = nuisances
 
         # print ("all_nuisances = ", self.all_nuisances)

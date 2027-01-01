@@ -1,7 +1,7 @@
 import sys,os
 
 #: tag used to identify the configuration folder version
-tag = "VBF_DF_2022EE_infernotop10_510"   
+tag = "VBF_DF_2022EE_Dec26_fits"
 
 #: file to use as runner script, default uses mkShapesRDF.shapeAnalysis.runner, otherwise specify path to script
 runnerFile = "default"
@@ -10,7 +10,7 @@ runnerFile = "default"
 outputFile = "mkShapes__{}.root".format(tag)
 
 #: path to ouput folder
-outputFolder = "rootFiles/HWW/VBF/2022EE/rootFiles__{}".format(tag)
+outputFolder = "rootFiles/HWW/VBF/Dec26_fits/2022EE"
 
 #: path to batch folder (used for condor submission)
 batchFolder = "condor"
@@ -47,7 +47,7 @@ nuisancesFile = "nuisances.py"
 # plotPath = "/eos/user/g/gpizzati/www/rdf/2016/"
 
 #: path to folder where to save plots
-plotPath = "Plots/{}".format(tag)
+plotPath = "Plots/HWW/Dec26_fits/{}".format(tag)
 
 #: this lines are executed right before the runner on the condor node
 mountEOS = [

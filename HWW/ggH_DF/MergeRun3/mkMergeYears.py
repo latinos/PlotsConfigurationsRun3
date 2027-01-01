@@ -113,7 +113,7 @@ def loadDefaultOptions(parser, pycfg=None, quiet=False):
         # clean the dictionary to remove globals due to "exec" funcionality
         variables = {k: v for k, v in variables.items() if not (k.startswith('__') and k.endswith('__'))}
 
-        print ("loadDefaultOptions: variables = ", variables.items())
+        # print ("loadDefaultOptions: variables = ", variables.items())
         for opt_name, opt_value in variables.items():
           parser.add_argument('--' + opt_name, default=opt_value)
         return
@@ -137,44 +137,35 @@ class MergerFactory:
         self.all_years = ["2016", "2017", "2018", "2022EE", "2022", "2023BPix", "2023", "2024", "2025", "2026"] # The order is important
 
         for folderHR, folder in foldersToMerge.items():
-            # Look inside the exact directory specified in your merge_configuration file, 
-            # fallback to the global outDir if it's missing.
-            source_dir = folder.get("outDir", outDir)
+            # Getting the input directory from the merge_configuration.py file
+            source_dir = folder.get("inDir", inDir)
             
             old_root_file_name = os.path.join(source_dir, "mkShapes__" + folder["tag"] + ".root")
             new_root_file_name = os.path.join(outDir, "year_" + folderHR + "_histos_" + folder["tag"] + ".root")
-            
-            print(f" Partial: old_root_file_name = {old_root_file_name}")
-            os.system(f"cp {old_root_file_name} {new_root_file_name}")
+            print (" Partial: old_root_file_name = ", old_root_file_name)
+            os.system ("cp " + old_root_file_name + "   " + new_root_file_name )
 
             self._filesIn[folderHR] = new_root_file_name
 
-    def extract_dict(self, filename, var_name, samples_input={}):
-            import os
-            import sys
-            
-            namespace = {
-                'samples': samples_input,
-                'os': os,
-                'sys': sys,
-                'cuts': globals().get('cuts', {}),
-                'categories': globals().get('categories', {}), # <-- Add this line!
-                'nuisances': {},
-                'aliases': {}
-            }
-            
-            try:
-                with open(filename, 'r') as f:
-                    exec(f.read(), namespace, namespace)
-                
-                # If the dict object we want wasn't found or is evaluated to None, fallback to empty dict
-                result = namespace.get(var_name)
-                return result if result is not None else {}
-                
-            except Exception as e:
-                print(f"Error reading {filename}: {e}")
-                return {}  # Return an empty dictionary instead of None to prevent 'NoneType' crashes
-        
+        print("Safe-copied the root files for bookkeeping: ", self._filesIn)
+
+    def extract_dict(self, filename, var_name, **inputs):
+        """Execute a configuration file of an era and return one of its dictionaries"""
+        # what the files of an era expect to find already defined
+        namespace = {
+            'os': os,
+            'sys': sys,
+            'configurations': os.path.realpath(filename),
+        }
+        namespace.update(inputs)
+        with open(filename, 'r') as f:
+            exec(f.read(), namespace, namespace)
+        # an error here has to stop the merge: without the nuisances of the eras
+        # the lnN would be silently replaced by the nominal
+        if not namespace.get(var_name):
+            raise RuntimeError(f"No {var_name} in {filename}")
+        return namespace[var_name]
+
     def getVariedHistos(self, folderHR, folder_name, rootFileIn, sampleName, nuisanceName, nuisance, yearKeys, extra="CMS_") :
         
         nameTemp     = 'histo_' + str(sampleName)
@@ -507,9 +498,10 @@ class MergerFactory:
             year_samples = foldersToMergeSamplesFiles[folderHR]
             # print ("year_samples = ", year_samples)
             temp_samples = self.extract_dict(year_samples, "samples")
+            temp_cuts = self.extract_dict(os.path.join(os.path.dirname(year_samples), "cuts.py"), "cuts")
             # print ("temp_samples = ", temp_samples)
             # print ("year_nuisances = ", year_nuisances)
-            nuisances = self.extract_dict(year_nuisances, "nuisances", temp_samples)
+            nuisances = self.extract_dict(year_nuisances, "nuisances", samples=temp_samples, cuts=temp_cuts)
             self.all_nuisances[folderHR] = nuisances
 
         # print ("all_nuisances = ", self.all_nuisances)

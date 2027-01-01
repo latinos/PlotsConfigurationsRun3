@@ -37,6 +37,8 @@ class HiggsXSection:
 
     def readYR(self, model='sm'):
         
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+
         # Create Structure
         if not model in self._YR: 
             self._YR[model] = {}
@@ -50,7 +52,7 @@ class HiggsXSection:
         # ... SM
         if model == 'sm': 
             
-            xs_dir = f'{model}/xs/13p6TeV-'
+            xs_dir = os.path.join(base_dir, f"{model}/xs/13p6TeV-")
             self._YR[model]['xs']['ggH'] = self.file2map(f'{xs_dir}ggH.txt') 
             self._YR[model]['xs']['vbfH'] = self.file2map(f'{xs_dir}vbfH.txt') 
             self._YR[model]['xs']['WH'] = self.file2map(f'{xs_dir}WH.txt') 
@@ -58,7 +60,7 @@ class HiggsXSection:
             self._YR[model]['xs']['ggZH'] = self.file2map(f'{xs_dir}ggZH.txt') 
             self._YR[model]['xs']['ttH'] = self.file2map(f'{xs_dir}ttH.txt') 
             
-            br_dir = f'{model}/br/'
+            br_dir = os.path.join(base_dir, f'{model}/br/')
             self._YR[model]['br']['VV'] = self.file2map(f'{br_dir}BR4.txt')
             self._YR[model]['br']['ff'] = self.file2map(f'{br_dir}BR4.txt')
 
@@ -137,22 +139,18 @@ class HiggsXSection:
                 return '1.0'
          
         if np == 'scale':
-            if proc == 'ZH' and abs(float(mh) - 125.0) < 5 and model == 'sm':
-                return str(1.0 + self.GetYRVal(self._YR[model]['xs']['qqZH125'], '125.0', 'Scale_neg') / 100.) + '/' + str(1.0 + self.GetYRVal(self._YR[model]['xs']['qqZH125'], '125.0', 'Scale_pos') / 100.)
-            elif proc == 'ggZH' and abs(float(mh) - 125.0) < 5 and model == 'sm':
-                return str(1.0 + self.GetYRVal(self._YR[model]['xs']['ggZH125'], '125.0', 'Scale_neg') / 100.) + '/' + str(1.0 + self.GetYRVal(self._YR[model]['xs']['ggZH125'], '125.0', 'Scale_pos') / 100.)
+            if proc == 'ZH':
+                return '0.994/1.005' # Coming from YR4, not available yet in Run 3
             elif proc == 'ggZH':
-                return '1.37'  # Run-I CMS/ATLAS combination
+                return '0.811/1.251' # Coming from YR4, not available yet in Run 3
             else:
                 return str(1.0 + self.GetYRVal(self._YR[model]['xs'][proc], mh, 'Scale_neg') / 100.) + '/' + str(1.0 + self.GetYRVal(self._YR[model]['xs'][proc], mh, 'Scale_pos') / 100.)
 
         elif np == 'pdf':
-            if proc == 'ZH' and abs(float(mh) - 125.0) < 5 and model == 'sm':
-                return str(1.0 + self.GetYRVal(self._YR[model]['xs']['qqZH125'], '125.0', 'PDF_plus_alpha_s') / 100.)
-            elif proc == 'ggZH' and abs(float(mh) - 125.0) < 5 and model == 'sm':
-                return str(1.0 + self.GetYRVal(self._YR[model]['xs']['ggZH125'], '125.0', 'PDF_plus_alpha_s') / 100.)
+            if proc == 'ZH':
+                return '1.019' # Coming from YR4, not available yet in Run 3
             elif proc == 'ggZH':
-                return '1.15'  # Run-I CMS/ATLAS combination
+                return '1.024' # Coming from YR4, not available yet in Run 3
             else:  
                 return str(1.0 + self.GetYRVal(self._YR[model]['xs'][proc], mh, 'PDF_plus_alpha_s') / 100.)
 

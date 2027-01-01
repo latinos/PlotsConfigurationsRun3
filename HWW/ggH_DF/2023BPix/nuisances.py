@@ -242,6 +242,8 @@ nuisances['UE_CP5']  = {
 
 ##### pdf uncertainties
 pdf_variations = ["LHEPdfWeight[%d]" %i for i in range(1,103)] # Float_t LHE pdf variation weights (w_var / w_nominal) for LHA IDs  320901 - 321000
+# the 2022 and 2023 single top (s, t channel) samples have only 101 PDF weights: use 1 for the missing ones
+pdf_variations_top = ["(LHEPdfWeight.size() > %d ? LHEPdfWeight[%d] : 1.f)" % (i, i) for i in range(1,103)]
 nuisances['pdf_WW']  = {
     'name'  : 'CMS_pdf_WW',
     'skipCMS' : 1,
@@ -260,7 +262,7 @@ nuisances['pdf_top']  = {
     'type'  : 'shape',
     'AsLnN': '0',
     'samples'  : {
-        'Top'   : pdf_variations,
+        'top'   : pdf_variations_top,
     },
 }
 
@@ -566,6 +568,27 @@ nuisances['fake_mu_stat'] = {
     'type': 'shape',
     'samples': {
         'Fake': ['fakeWStatMuUp', 'fakeWStatMuDown'],
+    }
+}
+
+# Fake rate: variation of the EWK (DY + W+jets) subtraction in the fake-rate measurement
+nuisances['fake_ele_ewk'] = {
+    'name': 'CMS_fake_ewk_e_2023BPix',
+    'skipCMS': 1,
+    'kind': 'weight',
+    'type': 'shape',
+    'samples': {
+        'Fake': ['fakeWEWKEleUp', 'fakeWEWKEleDown'],
+    }
+}
+
+nuisances['fake_mu_ewk'] = {
+    'name': 'CMS_fake_ewk_m_2023BPix',
+    'skipCMS': 1,
+    'kind': 'weight',
+    'type': 'shape',
+    'samples': {
+        'Fake': ['fakeWEWKMuUp', 'fakeWEWKMuDown'],
     }
 }
 

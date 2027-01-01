@@ -254,10 +254,12 @@ addSampleWeight(samples, 'Others', "WZTo3LNu", "PromptGenLepMatch2l * (Gen_ZGsta
 addSampleWeight(samples, 'Others', "ZZ", "PromptGenLepMatch2l")
 
 vg_vgs_weight = "(Gen_ZGstar_mass <= 0) * PromptGenLepMatch1l + (Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4) * PromptGenLepMatch2l"
+# WgS normalisation scale factor 1.52 on the W gamma* component (0 < m(gamma*) <= 4 GeV) of the WGtoLNuG sample
+wg_wgs_weight = "(Gen_ZGstar_mass <= 0) * PromptGenLepMatch1l + (Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4) * PromptGenLepMatch2l * 1.52"
 
 addSampleWeight(samples, 'Others', "DYGto2LG-1Jets_Bin-MLL-4to50", vg_vgs_weight)
 addSampleWeight(samples, 'Others', "DYGto2LG-1Jets_Bin-MLL-50", vg_vgs_weight)
-addSampleWeight(samples, 'Others', "WGtoLNuG-1J", vg_vgs_weight)
+addSampleWeight(samples, 'Others', "WGtoLNuG-1J", wg_wgs_weight)
 
 # Multiboson
 files = nanoGetSampleFiles(mcDirectory, 'WWW') + \
@@ -412,3 +414,26 @@ for _, sd in DataRun:
 #  'e': 'abs(Lepton_pdgId[1]) == 11',
 #  'm': 'abs(Lepton_pdgId[1]) == 13'
 #}
+
+
+# ----------------------------------------------------------------------------------------------------
+# Corrupted (truncated) files in the central production: every job reading one of them fails.
+# The affected parts are dropped from all samples (nominal and all variations, which are read together),
+# and the remaining files of the same dataset are rescaled by
+#     sum(genEventSumw, all parts) / sum(genEventSumw, remaining parts)
+# so that the normalization is unchanged (baseW in the trees is computed on the full dataset; cross
+# sections are untouched). Remove this block once the files are reprocessed.
+_brokenParts = {
+    # part141: unclustEndo truncated; removed fraction of sum(genEventSumw) 2.23%
+    'GluGluZH_Zto2L_Hto2Wto2L2Nu_M125': ([141], 1.02279289554563),
+}
+for _s in samples.values():
+    _names = []
+    for _x in _s['name']:
+        if _x[0] in _brokenParts:
+            _parts, _factor = _brokenParts[_x[0]]
+            _bad = tuple('/nanoLatino_' + _x[0] + '__part' + str(_p) + '.root' for _p in _parts)
+            _x = (_x[0], [_f for _f in _x[1] if not _f.endswith(_bad)],
+                  (_x[2] + '*' if len(_x) > 2 else '') + '(' + repr(_factor) + ')')
+        _names.append(_x)
+    _s['name'] = _names

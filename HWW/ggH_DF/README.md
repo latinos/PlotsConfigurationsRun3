@@ -36,8 +36,7 @@ Configurations for the H→WW→eνμν analysis in the ggH-enriched different-f
 | `evaluate_btagSFbc.cc`, `evaluate_btagSFlight.cc` | b-tagging scale factors (efficiency maps from `utils/data/btag`) |
 | `gghuncertainty.cc`, `qqhuncertainty.cc` | ggH and qqH theory uncertainties |
 | `LeptonConePt_class.cc` | lepton cone pT |
-| `inferno_{0j,1j}_{lt20,ge20}_3feat_fakes.cc` + `generated_code_inferno_{0j,1j}_pt2{lt20,ge20}_3feat_fakes.h` | inference-aware discriminants for 0 and 1 jet, split by trailing-lepton pT (< or ≥ 20 GeV), inputs `drll`, `mll`, `mth` |
-| `inferno_2j_binned.cc` + `generated_code_inferno_2j_binned.h` | inference-aware discriminant for ≥2 jets |
+| `../inference_aware_Dec26/inference_aware.cc` + generated headers | inference-aware discriminants (Dec26 trainings), shared by all eras: 0 and 1 jet split by trailing-lepton pT (< or ≥ 20 GeV), inputs `drll`, `mll`, `mth`; one network with 15 inputs for ≥2 jets |
 
 Other files in `macros/` (`bce_*`, older `inferno_*` variants) are not used by the current configuration.
 

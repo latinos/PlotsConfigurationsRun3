@@ -84,6 +84,12 @@ for js in jes_systs:
         'AsLnN'     : '0'
     }
 
+# Corrupted file in the central production: the jesRegrouped_RelativeSample_2022EEdo variation of
+# nanoLatino_GluGlutoContintoWWtoMuNuENu__part3.root is truncated (51.1 MB of 54.5 MB), so every ggWW
+# job reading it fails. That part holds 68% of the GluGlutoContintoWWtoMuNuENu sum of weights, so it is
+# kept, and this JES source is not applied to ggWW (negligible effect). Remove once the file is reprocessed.
+nuisances['RelativeSample_2022EE']['samples'].pop('ggWW', None)
+
 nuisances['MET'] = {
     'name': 'CMS_scale_met_unclustered_energy_2022EE',
     'skipCMS' : 1,
@@ -244,6 +250,8 @@ nuisances['UE_CP5']  = {
 
 ##### pdf uncertainties
 pdf_variations = ["LHEPdfWeight[%d]" %i for i in range(1,103)] # Float_t LHE pdf variation weights (w_var / w_nominal) for LHA IDs  320901 - 321000
+# the 2022 and 2023 single top (s, t channel) samples have only 101 PDF weights: use 1 for the missing ones
+pdf_variations_top = ["(LHEPdfWeight.size() > %d ? LHEPdfWeight[%d] : 1.f)" % (i, i) for i in range(1,103)]
 nuisances['pdf_WW']  = {
     'name'  : 'CMS_pdf_WW',
     'skipCMS' : 1,
@@ -262,7 +270,7 @@ nuisances['pdf_top']  = {
     'type'  : 'shape',
     'AsLnN': '0',
     'samples'  : {
-        'Top'   : pdf_variations,
+        'top'   : pdf_variations_top,
     },
 }
 
@@ -568,6 +576,27 @@ nuisances['fake_mu_stat'] = {
     'type': 'shape',
     'samples': {
         'Fake': ['fakeWStatMuUp', 'fakeWStatMuDown'],
+    }
+}
+
+# Fake rate: variation of the EWK (DY + W+jets) subtraction in the fake-rate measurement
+nuisances['fake_ele_ewk'] = {
+    'name': 'CMS_fake_ewk_e_2022EE',
+    'skipCMS': 1,
+    'kind': 'weight',
+    'type': 'shape',
+    'samples': {
+        'Fake': ['fakeWEWKEleUp', 'fakeWEWKEleDown'],
+    }
+}
+
+nuisances['fake_mu_ewk'] = {
+    'name': 'CMS_fake_ewk_m_2022EE',
+    'skipCMS': 1,
+    'kind': 'weight',
+    'type': 'shape',
+    'samples': {
+        'Fake': ['fakeWEWKMuUp', 'fakeWEWKMuDown'],
     }
 }
 

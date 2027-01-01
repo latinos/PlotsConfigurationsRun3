@@ -262,6 +262,8 @@ addSampleWeight(samples, 'Others', "WZTo3LNu", "PromptGenLepMatch2l * (Gen_ZGsta
 addSampleWeight(samples, 'Others', "ZZ", "PromptGenLepMatch2l")
 
 vg_vgs_weight = "(Gen_ZGstar_mass <= 0) * PromptGenLepMatch1l + (Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4) * PromptGenLepMatch2l"
+# WgS normalisation scale factor 1.52 on the W gamma* component (0 < m(gamma*) <= 4 GeV) of the WGtoLNuG sample
+wg_wgs_weight = "(Gen_ZGstar_mass <= 0) * PromptGenLepMatch1l + (Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4) * PromptGenLepMatch2l * 1.52"
 
 for dyg_wg_samp in [
     "DYGto2LG-1Jets_MLL-4to50_PTG-10to100",
@@ -271,10 +273,11 @@ for dyg_wg_samp in [
     "DYGto2LG-1Jets_MLL-50_PTG-100to200",
     "DYGto2LG-1Jets_MLL-50_PTG-200to400",
     "DYGto2LG-1Jets_MLL-50_PTG-400to600",
-    "DYGto2LG-1Jets_MLL-50_PTG-600",
-    "WGtoLNuG-1J"
+    "DYGto2LG-1Jets_MLL-50_PTG-600"
 ]:
     addSampleWeight(samples, 'Others', dyg_wg_samp, vg_vgs_weight)
+
+addSampleWeight(samples, 'Others', "WGtoLNuG-1J", wg_wgs_weight)
 
 # Multiboson
 files = nanoGetSampleFiles(mcDirectory, 'WWW') + \
@@ -414,3 +417,28 @@ for _, sd in DataRun:
 #  'e': 'abs(Lepton_pdgId[1]) == 11',
 #  'm': 'abs(Lepton_pdgId[1]) == 13'
 #}
+
+
+# ----------------------------------------------------------------------------------------------------
+# Corrupted (truncated) files in the central production: every job reading one of them fails.
+# The affected parts are dropped from all samples (nominal and all variations, which are read together),
+# and the remaining files of the same dataset are rescaled by
+#     sum(genEventSumw, all parts) / sum(genEventSumw, remaining parts)
+# so that the normalization is unchanged (baseW in the trees is computed on the full dataset; cross
+# sections are untouched). Remove this block once the files are reprocessed.
+_brokenParts = {
+    # part14: electronScaledo, jesRegrouped_Absolutedo, jesRegrouped_Absolute_2022EEdo, jesRegrouped_EC2up truncated; part110: jesRegrouped_BBEC1_2022EEup truncated; removed fraction of sum(genEventSumw) 1.45%
+    'TTTo2L2Nu': ([14, 110], 1.0147113364838878),
+    # part320: muonScaledo truncated; part608, part712, part781, part793: nominal truncated (their sumw estimated from the number of events); removed fraction 0.62%
+    'DYGto2LG-1Jets_MLL-50_PTG-10to100': ([320, 608, 712, 781, 793], 1.006271130873237),
+}
+for _s in samples.values():
+    _names = []
+    for _x in _s['name']:
+        if _x[0] in _brokenParts:
+            _parts, _factor = _brokenParts[_x[0]]
+            _bad = tuple('/nanoLatino_' + _x[0] + '__part' + str(_p) + '.root' for _p in _parts)
+            _x = (_x[0], [_f for _f in _x[1] if not _f.endswith(_bad)],
+                  (_x[2] + '*' if len(_x) > 2 else '') + '(' + repr(_factor) + ')')
+        _names.append(_x)
+    _s['name'] = _names

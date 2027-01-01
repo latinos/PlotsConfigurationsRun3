@@ -12,13 +12,16 @@ samples['WW'] = {
 samples['ggWW'] = {
 }
 
-samples['VZ'] = {
-}
+#samples['VZ'] = {
+#}
+#
+#samples['Vg'] = {
+#}
+#
+#samples['VgS'] = {
+#}
 
-samples['Vg'] = {
-}
-
-samples['VgS'] = {
+samples['Others'] = {
 }
 
 samples['VVV'] = {
@@ -56,7 +59,7 @@ samples['DATA'] = {
 samples['Fake'] = {
 }
 
-samples['Fake']['subsamples'] = {
-  'e': 'abs(Lepton_pdgId[1]) == 11',
-  'm': 'abs(Lepton_pdgId[1]) == 13'
-}
+#samples['Fake']['subsamples'] = {
+#  'e': 'abs(Lepton_pdgId[1]) == 11',
+#  'm': 'abs(Lepton_pdgId[1]) == 13'
+#}

@@ -1,16 +1,16 @@
 import sys,os
 
 #: tag used to identify the configuration folder version
-tag = "ggF_DF_Run3_2307"  
+tag = "ggF_DF_Run3_Dec26_fits"
 
 #: file to use as runner script, default uses mkShapesRDF.shapeAnalysis.runner, otherwise specify path to script
 runnerFile = "default"
 
 #: output file name
-outputFile = "mkShapes__{}.root".format(tag)
+outputFile = "histos_{}.root".format(tag)  # name written by mkMergeYears.py
 
 #: path to ouput folder
-outputFolder = "rootFiles/HWW/ggF/Run3/rootFiles__{}".format(tag)
+outputFolder = "rootFiles/HWW/ggF/Dec26_fits/Run3"
 
 # path to batch folder (used for condor submission)
 batchFolder = "condor"
@@ -19,7 +19,7 @@ batchFolder = "condor"
 configsFolder = "configs"
 
 # luminosity to normalize to (in 1/fb) https://twiki.cern.ch/twiki/bin/viewauth/CMS/PdmVRun3Analysis
-lumi = 171.0
+lumi = 172.0
 
 
 # file with dict of aliases to define

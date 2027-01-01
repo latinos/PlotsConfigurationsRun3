@@ -12,20 +12,23 @@ preselections = ' mll > 12 \
             && mjj > 120 \
             && noJetInHorn'
 
-# CUTS
 
-#####################
-### Signal region ###
-#####################
+# CUTS
 
 cuts['hww_sr']  = {
    'expr': 'sr',
-    # Define the sub-categorization of sr
    'categories' : {
+      # inclusive: fit of the inference-aware discriminant
+      '2j' : 'multiJet',
+      # split by the SNN: fit of the SNN outputs (same events as '2j', do not combine the two)
       '2j_vbflike' : 'multiJet && vbflike',
       '2j_gghlike' : 'multiJet && gghlike',
       '2j_toplike' : 'multiJet && toplike',
       '2j_wwlike' : 'multiJet && wwlike',
+      #'2j_vbflike_dbnn' : 'multiJet && vbflike_dbnn',
+      #'2j_gghlike_dbnn' : 'multiJet && gghlike_dbnn',
+      #'2j_toplike_dbnn' : 'multiJet && toplike_dbnn',
+      #'2j_wwlike_dbnn' : 'multiJet && wwlike_dbnn',
    }
 }
 
@@ -45,6 +48,7 @@ cuts['topcr']  = {
    }
 }
 
+#
 ##cuts['wwcr']  = {
 ##   'expr': 'wwcr',
 ##    # Define the sub-categorization of sr

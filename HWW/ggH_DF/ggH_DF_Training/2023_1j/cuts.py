@@ -1,0 +1,8 @@
+# NN-training datasets: signal region of ggH_DF/2023, categories ['1j_pt2ge20', '1j_pt2lt20']
+exec(compile(open('../../2023/cuts.py').read(), '../../2023/cuts.py', 'exec'))
+
+_cats = ['1j_pt2ge20', '1j_pt2lt20']
+cuts = {'hww_sr': {
+    'expr': cuts['hww_sr']['expr'],
+    'categories': {c: cuts['hww_sr']['categories'][c] for c in _cats},
+}}

@@ -11,16 +11,20 @@ structure['DY']  = {
                   'isData'   : 0,
               }
 
-structure['Fake_e']  = {  
+#structure['Fake_e']  = {  
+#                  'isSignal' : 0,
+#                  'isData'   : 0,                  
+#              }
+#
+#structure['Fake_m']  = {  
+#                  'isSignal' : 0,
+#                  'isData'   : 0,                  
+#              }
+
+structure['Fake']  = {  
                   'isSignal' : 0,
                   'isData'   : 0,                  
               }
-
-structure['Fake_m']  = {  
-                  'isSignal' : 0,
-                  'isData'   : 0,                  
-              }
-
 
 structure['top'] = {   
                   'isSignal' : 0,
@@ -33,7 +37,7 @@ structure['ggWW']  = {
                   'isData'   : 0,
                   }
 
-
+"""
 structure['Vg']  = { 
                   'isSignal' : 0,
                   'isData'   : 0,
@@ -45,6 +49,11 @@ structure['VgS']  = {
                   }
 
 structure['VZ']  = { 
+                  'isSignal' : 0,
+                  'isData'   : 0,
+                  }
+"""
+structure['Others']  = { 
                   'isSignal' : 0,
                   'isData'   : 0,
                   }

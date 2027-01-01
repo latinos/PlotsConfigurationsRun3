@@ -1,7 +1,7 @@
 import sys,os
 
 #: tag used to identify the configuration folder version
-tag = "ggF_DF_2022_2112_CR"   
+tag = "ggF_DF_2022_Dec26_fits"
 
 #: file to use as runner script, default uses mkShapesRDF.shapeAnalysis.runner, otherwise specify path to script
 runnerFile = "default"
@@ -10,7 +10,7 @@ runnerFile = "default"
 outputFile = "mkShapes__{}.root".format(tag)
 
 #: path to ouput folder
-outputFolder = "rootFiles/HWW/ggF/2022/rootFiles__{}".format(tag)
+outputFolder = "rootFiles/HWW/ggF/Dec26_fits/2022"
 
 #: path to batch folder (used for condor submission)
 batchFolder = "condor"
@@ -48,7 +48,7 @@ nuisancesFile = "nuisances.py"
 
 #: path to folder where to save plots
 #plotPath = "Plots/HWW/{}".format(tag)
-plotPath = "Plots/{}".format(tag)
+plotPath = "Plots/HWW/Dec26_fits/{}".format(tag)
 
 #: this lines are executed right before the runner on the condor node
 mountEOS = [

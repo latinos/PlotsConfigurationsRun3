@@ -9,6 +9,18 @@ sys.path.append(hxs_path)
 from HiggsXSection import HiggsXSection
 HiggsXS = HiggsXSection()
 
+# merge cuts
+cuts0j = []
+cuts1j = []
+cuts2j = []
+#cuts=[]
+for k in cuts:
+  for cat in cuts[k]['categories']:
+    if '0j' in cat: cuts0j.append(k+'_'+cat)
+    elif '1j' in cat: cuts1j.append(k+'_'+cat)
+    elif '2j' in cat: cuts2j.append(k+'_'+cat)
+    else: print('WARNING: name of category does not contain either 0j,1j,2j')
+
 ################################ EXPERIMENTAL UNCERTAINTIES  #################################
 
 for year in ['2022', '2022EE', '2023', '2023BPix', '2024']:
@@ -42,7 +54,7 @@ for year in ['2022', '2022EE', '2023', '2023BPix', '2024']:
 
     ### met ###
     nuisances[f'MET_{year}'] = {
-        'name': f'CMS_scale_met_{year}',
+        'name': f'CMS_scale_met_unclustered_energy_{year}',
         'skipCMS' : 1,
         'kind': 'suffix',
         'type': 'shape',
@@ -52,39 +64,30 @@ for year in ['2022', '2022EE', '2023', '2023BPix', '2024']:
         'AsLnN': '0'
     }
 
-    ### lep scale ###
-    nuisances[f'lepscale_{year}'] = {
-        'name': f'CMS_lepscale_{year}',
-        'skipCMS' : 1,
-        'kind': 'suffix',
-        'type': 'shape',
-        'mapUp': 'leptonScaleup',
-        'mapDown': 'leptonScaledo',
-        'samples': dict((skey, ['1', '1']) for skey in mc),
-        'AsLnN': '0'
-    }
-
-    ### lep res ###
-    nuisances[f'lepres_{year}'] = {
-        'name': f'CMS_lepres_{year}',
-        'skipCMS' : 1,
-        'kind': 'suffix',
-        'type': 'shape',
-        'mapUp': 'leptonResolutionup',
-        'mapDown': 'leptonResolutiondo',
-        'samples': dict((skey, ['1', '1']) for skey in mc),
-        'AsLnN': '0'
-    }
+    ### lepton scale and resolution ###
+    for flavour, lepton in [('e', 'electron'), ('m', 'muon')]:
+        for kind, label in [('scale', 'Scale'), ('res', 'Resolution')]:
+            nuisances[f'{lepton}{label}_{year}'] = {
+                'name': f'CMS_{kind}_{flavour}_{year}',
+                'skipCMS' : 1,
+                'kind': 'suffix',
+                'type': 'shape',
+                'mapUp': f'{lepton}{label}up',
+                'mapDown': f'{lepton}{label}do',
+                'samples': dict((skey, ['1', '1']) for skey in mc),
+                'AsLnN': '0'
+            }
 
     ### btag ###
     for flavour in ['bc', 'light']:
         for corr in ['uncorrelated', 'correlated']:
             btag_syst = [f'btagSF{flavour}_up_{corr}/btagSF{flavour}', f'btagSF{flavour}_down_{corr}/btagSF{flavour}']
             if corr == 'correlated':
-                name = f'CMS_btagSF{flavour}_{corr}'
+                name = f'CMS_btag_fixedWP_{flavour}_{corr}'
             else:
-                name = f'CMS_btagSF{flavour}_{year}'
-            nuisances[f'btagSF{flavour}{corr}'] = {
+                name = f'CMS_btag_fixedWP_{flavour}_uncorrelated_{year}'
+            # the year must be in the key, otherwise each year overwrites the previous one
+            nuisances[f'btagSF{flavour}{corr}' + ('' if corr == 'correlated' else f'_{year}')] = {
                 'name': name,
                 'skipCMS' : 1,
                 'kind': 'weight',
@@ -96,6 +99,7 @@ for year in ['2022', '2022EE', '2023', '2023BPix', '2024']:
     trig_syst = ['TriggerSFWeight_2l_u/TriggerSFWeight_2l', 'TriggerSFWeight_2l_d/TriggerSFWeight_2l']
     nuisances[f'trigg_{year}'] = {
         'name': f'CMS_eff_hwwtrigger_{year}',
+        'skipCMS': 1,
         'kind': 'weight',
         'type': 'shape',
         'samples': dict((skey, trig_syst) for skey in mc)
@@ -104,6 +108,7 @@ for year in ['2022', '2022EE', '2023', '2023BPix', '2024']:
     ### effe ###
     nuisances[f'eff_e_{year}'] = {
         'name': f'CMS_eff_e_{year}',
+        'skipCMS': 1,
         'kind': 'weight',
         'type': 'shape',
         'samples': dict((skey, ['SFweightEleUp', 'SFweightEleDown']) for skey in mc),
@@ -112,6 +117,7 @@ for year in ['2022', '2022EE', '2023', '2023BPix', '2024']:
     ### effm ###
     nuisances[f'eff_m_{year}'] = {
         'name': f'CMS_eff_m_{year}',
+        'skipCMS': 1,
         'kind': 'weight',
         'type': 'shape',
         'samples': dict((skey, ['SFweightMuUp', 'SFweightMuDown']) for skey in mc),
@@ -134,7 +140,7 @@ for year in ['2022', '2022EE', '2023', '2023BPix', '2024']:
     'kind': 'weight',
     'type': 'shape',
     'samples': {
-        'Fake_e': ['fakeWEleUp', 'fakeWEleDown'],
+        'Fake': ['fakeWEleUp', 'fakeWEleDown'],
         }
     }
     nuisances[f'fake_ele_stat_{year}'] = {
@@ -143,7 +149,7 @@ for year in ['2022', '2022EE', '2023', '2023BPix', '2024']:
         'kind': 'weight',
         'type': 'shape',
         'samples': {
-            'Fake_e': ['fakeWStatEleUp', 'fakeWStatEleDown']
+            'Fake': ['fakeWStatEleUp', 'fakeWStatEleDown']
         }
     }
     nuisances[f'fake_mu_{year}'] = {
@@ -152,7 +158,7 @@ for year in ['2022', '2022EE', '2023', '2023BPix', '2024']:
         'kind': 'weight',
         'type': 'shape',
         'samples': {
-            'Fake_m': ['fakeWMuUp', 'fakeWMuDown'],
+            'Fake': ['fakeWMuUp', 'fakeWMuDown'],
         }
     }
     nuisances[f'fake_mu_stat_{year}'] = {
@@ -161,47 +167,44 @@ for year in ['2022', '2022EE', '2023', '2023BPix', '2024']:
         'kind': 'weight',
         'type': 'shape',
         'samples': {
-            'Fake_m': ['fakeWStatMuUp', 'fakeWStatMuDown'],
+            'Fake': ['fakeWStatMuUp', 'fakeWStatMuDown'],
         }
     }
-                                                                                                  
+    nuisances[f'fake_ele_ewk_{year}'] = {
+        'name': f'CMS_fake_ewk_e_{year}',
+        'skipCMS': 1,
+        'kind': 'weight',
+        'type': 'shape',
+        'samples': {
+            'Fake': ['fakeWEWKEleUp', 'fakeWEWKEleDown'],
+        }
+    }
+    nuisances[f'fake_mu_ewk_{year}'] = {
+        'name': f'CMS_fake_ewk_m_{year}',
+        'skipCMS': 1,
+        'kind': 'weight',
+        'type': 'shape',
+        'samples': {
+            'Fake': ['fakeWEWKMuUp', 'fakeWEWKMuDown'],
+        }
+    }
 
 ##### PS
 
 nuisances['PS_ISR']  = {
     'name'    : 'ps_isr',
+    'skipCMS' : 1,
     'kind'    : 'weight',
     'type'    : 'shape',
-    'samples' : dict((skey, ['PSWeight[2]', 'PSWeight[0]']) for skey in mc if skey not in ['qqH_htt', 'ggH_hww', 'qqH_hww']),
+    'samples' : dict((skey, ['PSWeight[2]', 'PSWeight[0]']) for skey in mc if skey not in ['qqH_htt']),
     'AsLnN'   : '0',
 }
 nuisances['PS_FSR']  = {
     'name'    : 'ps_fsr',
+    'skipCMS' : 1,
     'kind'    : 'weight',
     'type'    : 'shape',
-    'samples' : dict((skey, ['PSWeight[3]', 'PSWeight[1]']) for skey in mc if skey not in ['qqH_htt', 'ggH_hww', 'qqH_hww']),
-    'AsLnN'   : '0',
-}
-
-nuisances['PS_ISR_higgs']  = {
-    'name'    : 'ps_isr',
-    'kind'    : 'weight',
-    'type'    : 'shape',
-    'samples' : {
-        'ggH_hww' : ['PSWeight[2]*NormTHU_ggH_hww_ps_isr_Up', 'PSWeight[0]*NormTHU_ggH_hww_ps_isr_Down'],
-        'qqH_hww' : ['PSWeight[2]*NormTHU_qqH_hww_ps_isr_Up', 'PSWeight[0]*NormTHU_qqH_hww_ps_isr_Down'],
-        },
-    'AsLnN'   : '0',
-}
-
-nuisances['PS_FSR_higgs']  = {
-    'name'    : 'ps_fsr',
-    'kind'    : 'weight',
-    'type'    : 'shape',
-    'samples' : {
-        'ggH_hww' : ['PSWeight[3]*NormTHU_ggH_hww_ps_fsr_Up', 'PSWeight[1]*NormTHU_ggH_hww_ps_fsr_Down'],
-        'qqH_hww' : ['PSWeight[3]*NormTHU_qqH_hww_ps_fsr_Up', 'PSWeight[1]*NormTHU_qqH_hww_ps_fsr_Down'],
-        },
+    'samples' : dict((skey, ['PSWeight[3]', 'PSWeight[1]']) for skey in mc if skey not in ['qqH_htt']),
     'AsLnN'   : '0',
 }
 
@@ -232,7 +235,7 @@ nuisances['pdf_top']  = {
     'type'  : 'shape',
     'AsLnN': '0',
     'samples'  : {
-        'Top'   : pdf_variations,
+        'top'   : pdf_variations,
     },
 }
 
@@ -240,7 +243,7 @@ valuesggh = HiggsXS.GetHiggsProdXSNP('ggH','125.38','pdf','sm')
 valuesggzh = HiggsXS.GetHiggsProdXSNP('ggZH','125.38','pdf','sm')
 
 nuisances['pdf_Higgs_ggH']  = {
-    'name'  : 'CMS_pdf_Higgs_gg',
+    'name'  : 'pdf_Higgs_gg',
     'skipCMS' : 1,
     'type'  : 'lnN',
     'samples'  : {
@@ -253,7 +256,7 @@ nuisances['pdf_Higgs_ggH']  = {
 values = HiggsXS.GetHiggsProdXSNP('ttH','125.38','pdf','sm')
 
 nuisances['pdf_Higgs_ttH']  = {
-    'name'  : 'CMS_pdf_Higgs_ttH',
+    'name'  : 'pdf_Higgs_ttH',
     'skipCMS' : 1,
     'type'  : 'lnN',
     'samples'  : {
@@ -266,7 +269,7 @@ valueswh = HiggsXS.GetHiggsProdXSNP('WH','125.38','pdf','sm')
 valueszh = HiggsXS.GetHiggsProdXSNP('ZH','125.38','pdf','sm')
 
 nuisances['pdf_Higgs_qqbar']  = {
-    'name'  : 'CMS_pdf_Higgs_qqbar',
+    'name'  : 'pdf_Higgs_qqbar',
     'skipCMS' : 1,
     'type'  : 'lnN',
     'samples'  : {
@@ -281,12 +284,28 @@ nuisances['pdf_qqbar'] = {
     'name': 'pdf_qqbar',
     'type': 'lnN',
     'samples': {
-        'VZ': '1.04',
-        'Vg': '1.04',
-        'VgS': '1.04', # PDF: 0.0064 / 0.1427 = 0.0448493
+        #'VZ': '1.04',
+        #'Vg': '1.04',
+        #'VgS': '1.04', # PDF: 0.0064 / 0.1427 = 0.0448493
+        'Others' : '1.04',
     },
 }
 
+delta = 0.25
+vgs_cond = "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)"
+
+vgs_norm_up = f"(1.0 + {delta} * {vgs_cond})"
+vgs_norm_down = f"(1.0 - {delta} * {vgs_cond})"
+
+nuisances["vgs_norm"] = {
+    "name": "CMS_hww_VgS_norm",
+    "skipCMS": 1,
+    "kind": "weight",
+    "type": "shape",
+    "samples": {
+        "Others": [vgs_norm_up, vgs_norm_down],
+    },
+}
 
 ## This should work for samples with either 8 or 9 LHE scale weights (Length$(LHEScaleWeight) == 8 or 9)
 variations = ['Alt(LHEScaleWeight,0,1)',
@@ -298,20 +317,23 @@ variations = ['Alt(LHEScaleWeight,0,1)',
 
 nuisances['QCDscale_top']  = {
     'name'  : 'QCDscale_ttbar',
+    'skipCMS' : 1,
     'kind'  : 'weight_envelope',
     'type'  : 'shape',
     'samples'  : {'top' : variations}
 }
 
 nuisances['QCDscale_DY'] = {
-    'name': 'QCDscale_DY',
+    'name': 'QCDscale_V',
+    'skipCMS' : 1,
     'kind'  : 'weight_envelope',
     'type': 'shape',
     'samples': {'DY': variations}
 }
 
 nuisances['QCDscale_VV'] = {
-    'name' : 'QCDscale_VV',
+    'name' : 'QCDscale_WW',
+    'skipCMS' : 1,
     'kind' : 'weight_envelope',
     'type' : 'shape',
     'samples' : {'WW'  : variations}
@@ -331,7 +353,8 @@ variations_ggH = ['Alt(LHEScaleWeight,0,1)*NormTHU_ggH_hww_QCDscale_ggH_SPECIAL_
               'Alt(LHEScaleWeight,nLHEScaleWeight-1,1)*NormTHU_ggH_hww_QCDscale_ggH_SPECIAL_NUIS_envelope5']
 
 nuisances['QCDscale_ggH_shape'] = {
-    'name' : 'QCDscale_ggH_shape',
+    'name' : 'QCDscale_ggH_ACCEPT',
+    'skipCMS' : 1,
     'kind' : 'weight_envelope',
     'type' : 'shape',
     'samples' : {'ggH_hww'  : variations_ggH}
@@ -340,7 +363,7 @@ nuisances['QCDscale_ggH_shape'] = {
 values = HiggsXS.GetHiggsProdXSNP('ggH','125.38','scale','sm')
 
 nuisances['QCDscale_ggH_norm'] = {
-    'name': 'QCDscale_ggH_norm', 
+    'name': 'QCDscale_ggH', 
     'samples': {
         'ggH_hww': values,
         'ggH_htt': values
@@ -356,7 +379,8 @@ variations_qqH = ['Alt(LHEScaleWeight,0,1)*NormTHU_qqH_hww_QCDscale_qqH_SPECIAL_
               'Alt(LHEScaleWeight,nLHEScaleWeight-1,1)*NormTHU_qqH_hww_QCDscale_qqH_SPECIAL_NUIS_envelope5']
 
 nuisances['QCDscale_qqH_shape'] = {
-    'name' : 'QCDscale_qqH_shape',
+    'name': 'QCDscale_qqH_ACCEPT',
+    'skipCMS': 1,
     'kind' : 'weight_envelope',
     'type' : 'shape',
     'samples' : {'qqH_hww'  : variations_qqH}
@@ -365,7 +389,7 @@ nuisances['QCDscale_qqH_shape'] = {
 values = HiggsXS.GetHiggsProdXSNP('vbfH','125.38','scale','sm')
 
 nuisances['QCDscale_qqH_norm'] = {
-    'name': 'QCDscale_qqH_norm', 
+    'name': 'QCDscale_qqH', 
     'samples': {
         'qqH_hww': values,
         'qqH_htt': values
@@ -461,84 +485,151 @@ for name, vname in thusQQH:
 
 ##### FAKES
 
-nuisances['fake_syst_e'] = {
-    'name': 'CMS_fake_syst_e',
+nuisances['fake_syst'] = {
+    'name': 'CMS_fake_syst',
     'skipCMS': 1,
     'type': 'lnN',
     'samples': {
-        'Fake_e': '1.3'
+        'Fake': '1.3'
     },
 }
 
-nuisances['fake_syst_m'] = {
-    'name': 'CMS_fake_syst_m',
-    'skipCMS': 1,
-    'type': 'lnN',
-    'samples': {
-        'Fake_m': '1.3'
-    },
-}
+#nuisances['fake_syst_m'] = {
+#    'name': 'CMS_fake_syst_m',
+#    'skipCMS': 1,
+#    'type': 'lnN',
+#    'samples': {
+#        'Fake_m': '1.3'
+#    },
+#}
 
 ### lumi ###
-nuisances['lumi_2022'] = {
-    'name'    : 'lumi_2022',
-    'type'    : 'shape',
-    'samples' : dict((skey, '1.014') for skey in mc)
-}
-nuisances['lumi_2022EE'] = {
-    'name'    : 'lumi_2022EE',
-    'type'    : 'shape',
-    'samples' : dict((skey, '1.014') for skey in mc)
-}
-nuisances['lumi_2023'] = {
-    'name'    : 'lumi_2023',
-    'type'    : 'shape',
-    'samples' : dict((skey, '1.013') for skey in mc)
-}
-nuisances['lumi_2023BPix'] = {
-    'name'    : 'lumi_2023BPix',
-    'type'    : 'shape',
-    'samples' : dict((skey, '1.016') for skey in mc)
-}
-nuisances['lumi_2024'] = {
-    'name'    : 'lumi_2024',
-    'type'    : 'shape',
-    'samples' : dict((skey, '1.016') for skey in mc)
+# Same scheme as in the single eras. The shapes are made by mkMergeYears.py from the lnN of each era,
+# the one common to all the eras stays lnN: average of the eras weighted with the luminosity
+for lumi_syst in ['lumi_13p6TeV_2024', 'lumi_13p6TeV_2324']:
+    nuisances[lumi_syst] = {
+        'name'    : lumi_syst,
+        'skipCMS' : 1,
+        'type'    : 'shape',
+        'samples' : dict((skey, ['1', '1']) for skey in mc)
+    }
+
+nuisances['lumi_13p6TeV_222324'] = {
+    'name'    : 'lumi_13p6TeV_222324',
+    'type'    : 'lnN',
+    'samples' : dict((skey, '1.0043') for skey in mc)
 }
 
-### rate parameters ###
+##rate parameters
 
-nuisances['DYnorm']  = {
-    'name'  : 'CMS_hww_DYnorm2j',
-    'skipCMS': 1,
-    'type'  : 'rateParam',
-    'samples'  : {'DY' : '1.00' },
-}
+nuisances['DYnorm0j']  = {
+               'name'  : 'CMS_hww_DYnorm0j',
+               'samples'  : {
+                   'DY' : '1.00',
+                   },
+               'type'  : 'rateParam',
+               'cuts'  : cuts0j
+              }
 
-nuisances['WWnorm'] = {
-    'name'   : 'CMS_hww_WWnorm2j',
-    'skipCMS': 1,
-    'type'   : 'rateParam',
-    'samples': {
-        'WW'   : '1.00',
-    },
-}
+nuisances['DYnorm1j']  = {
+               'name'  : 'CMS_hww_DYnorm1j',
+               'samples'  : {
+                   'DY' : '1.00',
+                   },
+               'type'  : 'rateParam',
+               'cuts'  : cuts1j
+              }
 
-nuisances['ggWWnorm'] = {
-    'name'   : 'CMS_hww_WWnorm2j',
-    'skipCMS': 1,
-    'type'   : 'rateParam',
-    'samples': {
-        'ggWW'   : '1.00',
-    },
-}
+nuisances['DYnorm2j']  = {
+                 'name'  : 'CMS_hww_DYnorm2j',
+                 'samples'  : {
+                   'DY' : '1.00',
+                     },
+                 'type'  : 'rateParam',
+                 'cuts'  : cuts2j
+                }
 
-nuisances['topnorm']  = {
-    'name'  : 'CMS_hww_topnorm2j',
-    'skipCMS': 1,
-    'type'  : 'rateParam',
-    'samples'  : {'top' : '1.00' },
-}
+
+nuisances['WWnorm0j']  = {
+               'name'  : 'CMS_hww_WWnorm0j',
+               'samples'  : {
+                   'WW' : '1.00',
+                   },
+               'type'  : 'rateParam',
+               'cuts'  : cuts0j
+              }
+
+nuisances['ggWWnorm0j']  = {
+               'name'  : 'CMS_hww_WWnorm0j',
+               'samples'  : {
+                   'ggWW' : '1.00',
+                   },
+               'type'  : 'rateParam',
+               'cuts'  : cuts0j
+              }
+
+nuisances['WWnorm1j']  = {
+               'name'  : 'CMS_hww_WWnorm1j',
+               'samples'  : {
+                   'WW' : '1.00',
+                   },
+               'type'  : 'rateParam',
+               'cuts'  : cuts1j
+              }
+
+nuisances['ggWWnorm1j']  = {
+               'name'  : 'CMS_hww_WWnorm1j',
+               'samples'  : {
+                   'ggWW' : '1.00',
+                   },
+               'type'  : 'rateParam',
+               'cuts'  : cuts1j
+              }
+
+nuisances['WWnorm2j']  = {
+               'name'  : 'CMS_hww_WWnorm2j',
+               'samples'  : {
+                   'WW' : '1.00',
+                   },
+               'type'  : 'rateParam',
+               'cuts'  : cuts2j
+              }
+
+nuisances['ggWWnorm2j']  = {
+               'name'  : 'CMS_hww_WWnorm2j',
+               'samples'  : {
+                   'ggWW' : '1.00',
+                   },
+               'type'  : 'rateParam',
+               'cuts'  : cuts2j
+              }
+
+nuisances['Topnorm0j']  = {
+               'name'  : 'CMS_hww_Topnorm0j',
+               'samples'  : {
+                   'top' : '1.00',
+                   },
+               'type'  : 'rateParam',
+               'cuts'  : cuts0j
+              }
+
+nuisances['Topnorm1j']  = {
+               'name'  : 'CMS_hww_Topnorm1j',
+               'samples'  : {
+                   'top' : '1.00',
+                   },
+               'type'  : 'rateParam',
+               'cuts'  : cuts1j
+              }
+
+nuisances['Topnorm2j']  = {
+               'name'  : 'CMS_hww_Topnorm2j',
+               'samples'  : {
+                   'top' : '1.00',
+                   },
+               'type'  : 'rateParam',
+               'cuts'  : cuts2j
+              }
 
 
 autoStats = True
